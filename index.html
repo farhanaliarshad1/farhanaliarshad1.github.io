@@ -119,6 +119,7 @@
     background: var(--cyan); color: #04131a; border: 0; border-radius: 999px; padding: 12px 18px; font: 600 14px var(--sans);
     cursor: pointer; box-shadow: 0 8px 30px rgba(34,211,238,.25); transition: transform .2s; }
   #ask-btn:hover { transform: translateY(-2px); }
+  #ask-btn[hidden] { display: none; }
   #ask-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: #04131a; animation: pulse 1.6s infinite; }
   @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
   #chat { position: fixed; right: 22px; bottom: 84px; z-index: 30; width: 370px; max-width: calc(100vw - 32px);
