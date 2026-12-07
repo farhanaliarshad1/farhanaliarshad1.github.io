@@ -113,6 +113,34 @@
     .job { grid-template-columns: 1fr; gap: 4px; }
     .paper { flex-direction: column; gap: 6px; }
   }
+
+  /* resume agent */
+  #ask-btn { position: fixed; right: 22px; bottom: 22px; z-index: 30; display: flex; align-items: center; gap: 8px;
+    background: var(--cyan); color: #04131a; border: 0; border-radius: 999px; padding: 12px 18px; font: 600 14px var(--sans);
+    cursor: pointer; box-shadow: 0 8px 30px rgba(34,211,238,.25); transition: transform .2s; }
+  #ask-btn:hover { transform: translateY(-2px); }
+  #ask-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: #04131a; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+  #chat { position: fixed; right: 22px; bottom: 84px; z-index: 30; width: 370px; max-width: calc(100vw - 32px);
+    height: 520px; max-height: calc(100vh - 120px); background: var(--panel); border: 1px solid #334155; border-radius: 14px;
+    display: none; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  #chat.open { display: flex; animation: up .25s ease; }
+  @keyframes up { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  .chat-head { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .chat-head b { font-size: 14px; } .chat-head small { display: block; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  .chat-head button { background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; }
+  #msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 9px 12px; border-radius: 10px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  .msg.bot { background: #0b1220; border: 1px solid var(--line); align-self: flex-start; }
+  .msg.me { background: rgba(34,211,238,.14); border: 1px solid rgba(34,211,238,.3); align-self: flex-end; }
+  .typing span { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: var(--cyan); animation: pulse 1s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s } .typing span:nth-child(3) { animation-delay: .4s }
+  .sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  .sugg button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 10px;
+    font: 12px var(--sans); cursor: pointer; } .sugg button:hover { border-color: var(--cyan); color: var(--cyan); }
+  #ask-form { display: flex; border-top: 1px solid var(--line); }
+  #ask-form input { flex: 1; background: transparent; border: 0; color: var(--text); padding: 14px; font: 14px var(--sans); outline: none; }
+  #ask-form button { background: none; border: 0; color: var(--cyan); padding: 0 16px; font: 600 14px var(--sans); cursor: pointer; }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
@@ -140,7 +168,7 @@
     <div class="hero-text">
       <div class="tag">AI ENGINEER · M.Sc. NLP</div>
       <h1>Farhan Ali <span>Arshad</span></h1>
-      <p class="lead">I build AI agents, RAG systems and workflow automation in Python, and evaluate them with real metrics.</p>
+      <p class="lead">AI Engineer focused on solving complex problems with language models and building scalable, efficient codebases.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub</a>
@@ -350,6 +378,23 @@
   </div>
 </section>
 
+
+<button id="ask-btn" aria-controls="chat" hidden><span class="dot"></span>Ask my resume</button>
+<div id="chat" role="dialog" aria-label="Resume assistant">
+  <div class="chat-head">
+    <div><b>Resume assistant</b><small>answers from Farhan's CV · Gemini</small></div>
+    <button id="chat-close" aria-label="Close">×</button>
+  </div>
+  <div id="msgs"><div class="msg bot">Hi! Ask me about Farhan's experience, projects, skills or education.</div></div>
+  <div class="sugg" id="sugg">
+    <button>What has Farhan built with AI agents?</button>
+    <button>RAG experience?</button>
+    <button>Which languages does Farhan speak?</button>
+    <button>How can I contact Farhan?</button>
+  </div>
+  <form id="ask-form"><input id="ask-in" maxlength="500" placeholder="Type a question…" autocomplete="off"><button>Send</button></form>
+</div>
+
 <footer>© <span id="yr"></span> FarhanAli.ai · Farhan Ali Arshad</footer>
 
 <script>
@@ -477,6 +522,37 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   addEventListener('resize', layout);
   if (reduce) { t0 = performance.now() - STEP * 2.5; frame(performance.now()); }
   else requestAnimationFrame(frame);
+})();
+
+// resume agent chat
+(() => {
+  const API = 'https://resume-agent-inky.vercel.app/api/chat';
+  const btn = document.getElementById('ask-btn'), box = document.getElementById('chat');
+  const msgs = document.getElementById('msgs'), form = document.getElementById('ask-form'), input = document.getElementById('ask-in');
+  const history = [];
+  let busy = false;
+  const toggle = open => { box.classList.toggle('open', open); if (open) input.focus(); };
+  btn.onclick = () => toggle(!box.classList.contains('open'));
+  document.getElementById('chat-close').onclick = () => toggle(false);
+  const add = (text, who) => { const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text;
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; };
+  async function ask(q) {
+    if (busy || !q.trim()) return;
+    busy = true; document.getElementById('sugg').style.display = 'none';
+    add(q, 'me'); input.value = '';
+    const t = add('', 'bot'); t.innerHTML = '<span class="typing"><span></span><span></span><span></span></span>';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, history }) });
+      const d = await r.json();
+      const a = d.answer || d.error || 'Something went wrong.';
+      t.textContent = a.replace(/\*\*(.+?)\*\*/g, '$1');
+      if (d.answer) history.push({ role: 'user', text: q }, { role: 'model', text: d.answer });
+    } catch { t.textContent = 'The assistant is offline. Please email s2faarsh@uni-trier.de.'; }
+    msgs.scrollTop = msgs.scrollHeight; busy = false;
+  }
+  form.onsubmit = e => { e.preventDefault(); ask(input.value); };
+  document.querySelectorAll('#sugg button').forEach(b => b.onclick = () => ask(b.textContent));
 })();
 </script>
 </body>
