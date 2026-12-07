@@ -164,6 +164,64 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
   }
+
+  /* featured project: Tiny-Kundenservice DE */
+  .tk { --a: #3df2c4; --b: #ff4fd8; --base: #0c0a18; position: relative; margin-bottom: 22px; padding: 1px;
+        border-radius: 20px; background: conic-gradient(from var(--ang, 0deg), #3df2c455, #ff4fd8aa, #7c5cff55, #3df2c4aa, #3df2c455);
+        animation: tkspin 8s linear infinite; }
+  @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes tkspin { to { --ang: 360deg; } }
+  .tk.card { display: block; padding: 1px; border: 0; }
+  .tk.card:hover { transform: none; }
+  .tk-in > * { min-width: 0; }
+  .tk-in { border-radius: 19px; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr;
+           background: radial-gradient(70% 90% at 100% 0%, rgba(255,79,216,.16), transparent 60%),
+                       radial-gradient(60% 80% at 0% 100%, rgba(61,242,196,.12), transparent 60%), var(--base); }
+  .tk-l { padding: 34px 34px 30px; display: flex; flex-direction: column; }
+  .tk-r { padding: 30px 30px 26px; border-left: 1px solid #231d3a; background: rgba(8,6,18,.45); display: flex; flex-direction: column; gap: 18px; }
+  .tk-kick { font: 12px var(--mono); color: var(--a); letter-spacing: .04em; display: flex; gap: 10px; align-items: center; }
+  .tk-kick b { font-weight: 600; color: var(--base); background: linear-gradient(90deg, var(--a), var(--b)); padding: 2px 8px; border-radius: 999px; }
+  .tk h3 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin: 14px 0 6px; font-weight: 700;
+           background: linear-gradient(90deg, #fff 30%, var(--a) 70%, var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tk .tk-sub { color: #c4bddf; font-size: 16px; margin-bottom: 18px; flex: 0; }
+  .tk ul { list-style: none; display: grid; gap: 10px; margin: 0 0 18px; padding: 0; }
+  .tk li { position: relative; padding-left: 20px; color: #d6d1ea; font-size: 14.5px; line-height: 1.55; }
+  .tk li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px;
+                   background: linear-gradient(135deg, var(--a), var(--b)); transform: rotate(45deg); }
+  .tk li b { color: #fff; font-weight: 600; }
+  .tk .chips { margin-top: auto; }
+  .tk .chip { border-color: #2e2650; color: #b3aad6; }
+  .tk-go { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .tk-go a { font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: 1px solid #3a3160; color: #eee; transition: .2s; }
+  .tk-go a.pri { border: 0; color: #0c0a18; background: linear-gradient(90deg, var(--a), var(--b)); }
+  .tk-go a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(255,79,216,.6); }
+  #tkwave { width: 100%; height: 120px; display: block; }
+  .tk-play { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tk-play button { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 8px; border-radius: 999px; cursor: pointer;
+                    background: #171230; border: 1px solid #2e2650; color: #eee; font: 600 13px var(--sans); transition: .2s; }
+  .tk-play button i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px;
+                      color: #0c0a18; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .tk-play button span { color: #8d84b0; font-weight: 400; font-family: var(--mono); font-size: 12px; }
+  .tk-play button[aria-pressed=true] { border-color: var(--b); box-shadow: 0 0 0 3px rgba(255,79,216,.15); }
+  .tk-lbl { font: 11px var(--mono); color: #8d84b0; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .tk-lbl em { font-style: normal; color: #c4bddf; text-transform: none; letter-spacing: 0; }
+  .tk-big { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 14px; color: #c4bddf; }
+  .tk-big strong { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+  .tk-track { height: 12px; border-radius: 6px; background: #1d1838; position: relative; overflow: hidden; }
+  .tk-track i { position: absolute; inset: 0 auto 0 0; width: 0; min-width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--a), var(--b));
+                box-shadow: 0 0 14px var(--b); min-width: 6px; transition: width 1.4s cubic-bezier(.2,.8,.2,1) .2s; }
+  .tk-row { display: grid; grid-template-columns: 62px 1fr 88px; gap: 10px; align-items: center; font-size: 12.5px; margin-top: 7px; }
+  .tk-row > span:first-child { color: #8d84b0; font-family: var(--mono); }
+  .tk-row > span:last-child { text-align: right; font-family: var(--mono); color: #ddd; }
+  .tk-bar { height: 8px; border-radius: 4px; background: #1d1838; overflow: hidden; }
+  .tk-bar i { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 1.2s cubic-bezier(.2,.8,.2,1) .3s; }
+  .tk-bar i.me { background: linear-gradient(90deg, var(--a), var(--b)); }
+  .tk-bar i.pp { background: #4b4470; }
+  .tk.in .tk-track i, .tk.in .tk-bar i { width: var(--w); }
+  .tk-cmp { display: grid; gap: 12px; }
+  .tk-note { font-size: 11.5px; color: #6f6893; font-family: var(--mono); margin-top: auto; }
+  @media (max-width: 900px) { .tk-in { grid-template-columns: 1fr; } .tk-r { border-left: 0; border-top: 1px solid #231d3a; } .tk-l { padding: 26px 22px; } .tk-r { padding: 24px 22px; } }
+  @media (prefers-reduced-motion: reduce) { .tk { animation: none; } }
 </style>
 </head>
 <body>
@@ -269,6 +327,59 @@
   <div class="wrap">
     <div class="label">// projects</div>
     <h2>Selected work</h2>
+
+    <article class="card tk reveal" id="tiny">
+      <div class="tk-in">
+        <div class="tk-l">
+          <div class="tk-kick"><b>Featured</b> 2026 · Speech AI · Open source</div>
+          <h3>Tiny-Kundenservice DE</h3>
+          <p class="tk-sub">CPU-only German text-to-speech for customer service.</p>
+          <ul>
+            <li>Fine-tuned a <b>4.5M-parameter</b> TTS model (<b>21.4 MB</b> ONNX, two voices) on <b>4,350</b> synthetic customer-service clips, using PyTorch on an 8 GB laptop GPU.</li>
+            <li>Runs <b>107× faster than real time</b> on a laptop CPU with <b>39 ms</b> median latency: <b>4.7× faster than Piper</b> at one third of the size, with a lower word error rate (<b>2.2%</b> vs 3.8%).</li>
+            <li>Built a German text normalizer that writes out prices, dates, phone and ticket numbers, e-mail addresses and URLs; <b>96%</b> of 100 hard cases were judged correct by two speech recognizers.</li>
+            <li>Served through a <b>FastAPI</b> backend that sends measured timing headers, with a side-by-side comparison web app; Apache-2.0 licensed.</li>
+          </ul>
+          <div class="chips"><span class="chip">TTS</span><span class="chip">PyTorch</span><span class="chip">ONNX</span><span class="chip">FastAPI</span><span class="chip">Whisper eval</span></div>
+          <div class="tk-go">
+            <a class="pri" href="https://tiny-kundenservice-de.vercel.app/" target="_blank" rel="noopener">Live demo →</a>
+            <a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+        <div class="tk-r">
+          <div>
+            <div class="tk-lbl">Listen <em id="tkstate">press play</em></div>
+            <canvas id="tkwave" aria-hidden="true"></canvas>
+            <div class="tk-play">
+              <button type="button" data-src="assets/audio/de-support-f.mp3" aria-pressed="false"><i>▶</i>Female voice <span>0:06</span></button>
+              <button type="button" data-src="assets/audio/de-support-m.mp3" aria-pressed="false"><i>▶</i>Male voice <span>0:06</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="tk-lbl">Laptop CPU, no GPU</div>
+            <div class="tk-big"><strong>0.56 s</strong> to generate 1 min of speech</div>
+            <div class="tk-track" title="0.56 s of compute against 60 s of audio"><i style="--w:0.93%"></i></div>
+            <div class="tk-row" style="margin-top:6px"><span>compute</span><span></span><span>1 min audio</span></div>
+          </div>
+          <div class="tk-cmp">
+            <div class="tk-lbl">vs. Piper</div>
+            <div>
+              <div class="tk-row"><span>speed</span><div class="tk-bar"><i class="me" style="--w:100%"></i></div><span>4.7×</span></div>
+              <div class="tk-row"><span></span><div class="tk-bar"><i class="pp" style="--w:21%"></i></div><span>Piper 1×</span></div>
+            </div>
+            <div>
+              <div class="tk-row"><span>size</span><div class="tk-bar"><i class="me" style="--w:33%"></i></div><span>21.4 MB</span></div>
+              <div class="tk-row"><span></span><div class="tk-bar"><i class="pp" style="--w:100%"></i></div><span>Piper 3×</span></div>
+            </div>
+            <div>
+              <div class="tk-row"><span>WER</span><div class="tk-bar"><i class="me" style="--w:58%"></i></div><span>2.2%</span></div>
+              <div class="tk-row"><span></span><div class="tk-bar"><i class="pp" style="--w:100%"></i></div><span>Piper 3.8%</span></div>
+            </div>
+          </div>
+          <div class="tk-note">Measured on an AMD Ryzen 7 laptop, 4 threads · lower is better for size and WER</div>
+        </div>
+      </div>
+    </article>
     <div class="grid">
 
       <article class="card reveal">
@@ -286,17 +397,6 @@
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="year">2026 · Speech</div>
-        <h3>Tiny-Kundenservice DE: German TTS</h3>
-        <p>Small CPU-only text-to-speech model for German customer service (21.4 MB ONNX, two voices), fine-tuned in two stages and benchmarked against Piper on 100 held-out and 100 hard sentences with prices, dates and order numbers.</p>
-        <div class="metrics">
-          <div class="metric"><strong>39 ms</strong><small>median latency (CPU)</small></div>
-          <div class="metric"><strong>107×</strong><small>faster than real time</small></div>
-          <div class="metric"><strong>2.2%</strong><small>WER, held-out set</small></div>
-        </div>
-        <div class="chips"><span class="chip">TTS</span><span class="chip">ONNX</span><span class="chip">Fine-tuning</span><span class="chip">Whisper eval</span></div>
-      </article>
 
       <article class="card reveal">
         <div class="year">2026</div>
@@ -684,6 +784,46 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
   $('ask-form').onsubmit = e => { e.preventDefault(); ask(input.value); };
   document.querySelectorAll('#sugg button').forEach(b => b.onclick = () => ask(b.textContent));
+})();
+
+// featured TTS card: live waveform from the voice samples
+(() => {
+  const cv = document.getElementById('tkwave'); if (!cv) return;
+  const ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = document.getElementById('tkstate'), btns = [...document.querySelectorAll('.tk-play button')];
+  const audio = new Audio(); audio.preload = 'none';
+  let ac, an, data, playing = null, t = 0, vis = false;
+  function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, n = Math.floor(w / 6), mid = h / 2;
+    ctx.clearRect(0, 0, w, h);
+    const g = ctx.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#3df2c4'); g.addColorStop(1, '#ff4fd8');
+    ctx.fillStyle = g;
+    if (an && playing) an.getByteFrequencyData(data);
+    for (let i = 0; i < n; i++) {
+      let v;
+      if (an && playing) { v = data[Math.floor(i / n * data.length * .7)] / 255; }
+      else { v = .08 + .1 * (Math.sin(i * .35 + t) * .5 + .5) * (Math.sin(i * .09 - t * .6) * .5 + .5); }
+      const bh = Math.max(2, v * (h - 8));
+      ctx.globalAlpha = .35 + v * .65;
+      ctx.fillRect(i * 6, mid - bh / 2, 3, bh);
+    }
+    ctx.globalAlpha = 1;
+  }
+  (function loop() { if (vis || playing) { t += .03; draw(); } if (!still || playing) requestAnimationFrame(loop); else draw(); })();
+  function reset() { btns.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.querySelector('i').textContent = '▶'; }); playing = null; state.textContent = 'press play'; }
+  btns.forEach(b => b.addEventListener('click', () => {
+    if (playing === b) { audio.pause(); reset(); return; }
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 256;
+      data = new Uint8Array(an.frequencyBinCount); ac.createMediaElementSource(audio).connect(an); an.connect(ac.destination); }
+    ac.resume(); reset(); audio.src = b.dataset.src; audio.play();
+    playing = b; b.setAttribute('aria-pressed', 'true'); b.querySelector('i').textContent = '❚❚';
+    state.textContent = 'playing · generated on CPU';
+    if (still) (function l2() { if (playing) { draw(); requestAnimationFrame(l2); } })();
+  }));
+  audio.addEventListener('ended', reset);
 })();
 </script>
 </body>
