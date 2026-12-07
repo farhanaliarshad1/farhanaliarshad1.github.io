@@ -206,6 +206,18 @@
       </article>
 
       <article class="card reveal">
+        <div class="year">2026 · Speech</div>
+        <h3>Tiny-Kundenservice DE: German TTS</h3>
+        <p>Small CPU-only text-to-speech model for German customer service (21.4 MB ONNX, two voices), fine-tuned in two stages and benchmarked against Piper on 100 held-out and 100 hard sentences with prices, dates and order numbers.</p>
+        <div class="metrics">
+          <div class="metric"><strong>39 ms</strong><small>median latency (CPU)</small></div>
+          <div class="metric"><strong>107×</strong><small>faster than real time</small></div>
+          <div class="metric"><strong>2.2%</strong><small>WER, held-out set</small></div>
+        </div>
+        <div class="chips"><span class="chip">TTS</span><span class="chip">ONNX</span><span class="chip">Fine-tuning</span><span class="chip">Whisper eval</span></div>
+      </article>
+
+      <article class="card reveal">
         <div class="year">2026</div>
         <h3>RAG Evaluation &amp; Benchmarking</h3>
         <p>Held-out benchmark for hybrid search (dense vectors, BM25, Reciprocal Rank Fusion) with cross-encoder reranking and automated RAGAS evaluation over 50+ queries.</p>
@@ -215,6 +227,23 @@
           <div class="metric"><strong>+13.6%</strong><small>recall vs. baseline</small></div>
         </div>
         <div class="chips"><span class="chip">RAG</span><span class="chip">BM25</span><span class="chip">Reranking</span><span class="chip">RAGAS</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="year">2026 · RAG + MCP</div>
+        <h3>Enterprise Knowledge Brain</h3>
+        <p>Turns PDFs, Markdown and Notion pages into a searchable knowledge base that answers questions with cited sources. Hybrid search (vectors + BM25, fused with RRF), served as a FastAPI REST API and as an MCP server for AI assistants.</p>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">BM25</span><span class="chip">MCP</span><span class="chip">FastAPI</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="year">2026 · Healthcare RAG</div>
+        <h3>MediRAG: Clinical Assistant</h3>
+        <p>Retrieves from WHO and NICE guidelines, OpenFDA drug labels and MedQA cases, fuses results with RRF, applies safety guardrails and returns structured, source-cited briefs validated with Pydantic.</p>
+        <div class="chips"><span class="chip">ChromaDB</span><span class="chip">GPT-4o-mini</span><span class="chip">Pydantic</span><span class="chip">Next.js</span></div>
+        <div class="go">
+          <a href="https://github.com/farhanaliarshad1/MediRAG" target="_blank" rel="noopener">Code →</a>
+        </div>
       </article>
 
       <article class="card reveal">
