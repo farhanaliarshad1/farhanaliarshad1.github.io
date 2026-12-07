@@ -334,9 +334,9 @@
           <h3>Tiny-Kundenservice DE</h3>
           <p class="tk-sub">CPU-only German text-to-speech for customer service.</p>
           <ul>
-            <li>Fine-tuned a <b>4.5M-parameter</b> TTS model (<b>21.4 MB</b> ONNX, two voices) on <b>4,350</b> synthetic customer-service clips, using PyTorch on an 8 GB laptop GPU.</li>
+            <li>Fine-tuned a <b>4.5M-parameter</b> TTS model (<b>21.4 MB</b> ONNX, two voices) in two stages on <b>4,350</b> synthetic clips (general German, then customer service), using PyTorch on an 8 GB laptop GPU.</li>
             <li>Runs <b>107× faster than real time</b> on a laptop CPU with <b>39 ms</b> median latency: <b>4.7× faster than Piper</b> at one third of the size, with a lower word error rate (<b>2.2%</b> vs 3.8%).</li>
-            <li>Built a German text normalizer that writes out prices, dates, phone and ticket numbers, e-mail addresses and URLs; <b>96%</b> of 100 hard cases were judged correct by two speech recognizers.</li>
+            <li>Built a German text normalizer that writes out prices, dates, phone and ticket numbers, e-mail addresses and URLs; <b>95–96%</b> of 100 hard cases pass when a clip counts as failed only if two independent speech recognizers both reject it.</li>
             <li>Served through a <b>FastAPI</b> backend that sends measured timing headers, with a side-by-side comparison web app; Apache-2.0 licensed.</li>
           </ul>
           <div class="chips"><span class="chip">TTS</span><span class="chip">PyTorch</span><span class="chip">ONNX</span><span class="chip">FastAPI</span><span class="chip">Whisper eval</span></div>
