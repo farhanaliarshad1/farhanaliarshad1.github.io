@@ -215,7 +215,7 @@
   .tk-ai { margin-top: 14px; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; }
   .tk-ai-h { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: 11.5px; margin-bottom: 8px; }
   #tk-ai-st.live { color: var(--pass); }
-  .ib { display: grid; grid-template-columns: 120px 1fr 44px; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin: 5px 0; }
+  .ib { display: grid; grid-template-columns: 130px 1fr 44px; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin: 5px 0; }
   .ib .tr { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
   .ib .fl { height: 100%; width: 0; background: var(--dim); border-radius: 3px; transition: width .35s cubic-bezier(.2,.8,.2,1); }
   .ib.top { color: var(--text); } .ib.top .fl { background: var(--pass); }
@@ -375,16 +375,17 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="label"><span>Contact</span><span class="hint">Found a role, a project or a bug? File a ticket.</span></div>
+    <div class="label"><span>Contact</span><span class="hint">Hiring for AI or evaluation work? File a ticket.</span></div>
     <div class="tk-grid">
       <form class="tk-form reveal" id="tk-form" novalidate>
         <div class="tk-head"><span id="tk-id">TICKET-0000</span><span class="tk-state" id="tk-state">● draft</span></div>
         <div class="tk-field"><span class="tk-k">type</span>
           <div class="tk-types" role="radiogroup" aria-label="Ticket type">
-            <button type="button" role="radio" aria-checked="true" data-t="Job opportunity" data-p="high">Job opportunity</button>
+            <button type="button" role="radio" aria-checked="true" data-t="AI Engineer role" data-p="high">AI Engineer role</button>
+            <button type="button" role="radio" aria-checked="false" data-t="Agent Evaluation" data-p="high">Agent Evaluation</button>
+            <button type="button" role="radio" aria-checked="false" data-t="LLM / RAG Evaluation" data-p="high">LLM / RAG Evaluation</button>
+            <button type="button" role="radio" aria-checked="false" data-t="QA &amp; Test Automation" data-p="medium">QA &amp; Test Automation</button>
             <button type="button" role="radio" aria-checked="false" data-t="Collaboration" data-p="medium">Collaboration</button>
-            <button type="button" role="radio" aria-checked="false" data-t="Question" data-p="normal">Question</button>
-            <button type="button" role="radio" aria-checked="false" data-t="Bug on this site" data-p="critical">Found a bug here</button>
           </div></div>
         <label class="tk-field"><span class="tk-k">from</span><input id="tk-name" placeholder="Your name" maxlength="80" autocomplete="name"></label>
         <label class="tk-field"><span class="tk-k">reply to</span><input id="tk-email" type="email" placeholder="your@email.com" maxlength="120" autocomplete="email"></label>
@@ -588,13 +589,16 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const form = $('tk-form'), log = $('tk-log'), go = $('tk-go');
   const id = 'TICKET-' + String(1000 + Math.floor(Math.random() * 9000));
   $('tk-id').textContent = id;
-  let type = 'Job opportunity', prio = 'high';
+  let type = 'AI Engineer role', prio = 'high';
   const types = [...document.querySelectorAll('.tk-types button')];
   types.forEach(b => b.onclick = () => {
     types.forEach(o => o.setAttribute('aria-checked', o === b ? 'true' : 'false'));
     type = b.dataset.t; prio = b.dataset.p; $('tk-prio').textContent = prio;
-    $('tk-text').placeholder = { 'Job opportunity': 'Role, team and a link to the job, if you have one', 'Collaboration': 'What are you building?',
-      'Question': 'What would you like to know?', 'Bug on this site': 'What broke, and on which device or browser?' }[type];
+    $('tk-text').placeholder = { 'AI Engineer role': 'Role, team and a link to the job, if you have one',
+      'Agent Evaluation': 'Which agents do you need to test, and what should they get right?',
+      'LLM / RAG Evaluation': 'Your LLM or RAG system, and what you want to measure',
+      'QA & Test Automation': 'Your product and what needs testing or automating',
+      'Collaboration': 'What are you building?' }[type];
   });
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   const add = h => { const d = document.createElement('div'); d.className = 'line'; d.innerHTML = h; log.appendChild(d); requestAnimationFrame(() => d.classList.add('in')); };
@@ -641,12 +645,14 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 (() => {
   const text = $('tk-text'), co = $('tk-co'), bars = $('tk-bars'), ents = $('tk-ents'), st = $('tk-ai-st');
   const types = [...document.querySelectorAll('.tk-types button')];
-  const LABELS = [['Job opportunity', 'job opportunity'], ['Collaboration', 'collaboration'], ['Question', 'question'], ['Bug on this site', 'bug report']];
+  const LABELS = [['AI Engineer role', 'AI engineer role'], ['Agent Evaluation', 'agent evaluation'], ['LLM / RAG Evaluation', 'LLM / RAG eval'],
+    ['QA & Test Automation', 'QA & automation'], ['Collaboration', 'collaboration']];
   const LEX = {
-    'Job opportunity': /\b(job|role|position|hiring|hire|vacanc\w*|apply|application|interview|recruit\w*|salary|offer|stelle|werkstudent|working student|intern(ship)?|full[- ]time|part[- ]time|candidate|engineer|team|opportunit\w*|contract)\b/gi,
-    'Collaboration': /\b(collaborat\w*|project|build(ing)?|partner\w*|startup|open[- ]source|contribut\w*|research|paper|together|idea|hackathon|co-?found\w*|side project)\b/gi,
-    'Question': /(\?|\b(how|what|why|which|when|can you|could you|question|wonder\w*|advice|curious|explain)\b)/gi,
-    'Bug on this site': /\b(bug|broken|error|not working|doesn'?t work|crash\w*|glitch|typo|layout|mobile|browser|issue|fix|overlap\w*|slow)\b/gi
+    'AI Engineer role': /\b(job|role|position|hiring|hire|vacanc\w*|apply|application|interview|recruit\w*|salary|offer|stelle|werkstudent|working student|intern(ship)?|full[- ]time|part[- ]time|candidate|ai engineer|ml engineer|opportunit\w*|contract|join)\b/gi,
+    'Agent Evaluation': /\b(agents?|agentic|tool[- ]?(call\w*|use)|trajector\w*|guardrails?|langgraph|autonomous|multi[- ]agent|red[- ]team\w*|adversarial|actions?)\b/gi,
+    'LLM / RAG Evaluation': /\b(llms?|rag|retrieval|ragas|hallucinat\w*|faithfulness|benchmark\w*|evals?|evaluat\w*|metrics?|grounding|langfuse|judge|prompts?|recall|precision)\b/gi,
+    'QA & Test Automation': /\b(qa|tests?|testing|playwright|cypress|regression|ci\/?cd|automat\w*|quality|selenium|api testing|bugs?)\b/gi,
+    'Collaboration': /\b(collaborat\w*|project|partner\w*|startup|open[- ]source|contribut\w*|research|paper|together|hackathon|co-?found\w*|idea)\b/gi
   };
   const ROLE = /\b((senior|junior|lead|staff|principal)\s+)?(ai|ml|machine learning|llm|nlp|qa|test|data|software|backend|evaluation|research|automation)\s+(engineer|scientist|developer|intern|lead|specialist)\b|\bworking student\b|\bwerkstudent\w*\b|\binternship\b/gi;
   const LOC = /\b(berlin|munich|münchen|hamburg|frankfurt|cologne|köln|stuttgart|düsseldorf|leipzig|trier|luxembourg|amsterdam|london|zurich|zürich|vienna|wien|paris|remote|hybrid|on[- ]site)\b/gi;
