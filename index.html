@@ -217,7 +217,7 @@
     <div class="cta">
       <a class="btn primary" href="#work">See my work</a>
       <a class="btn" href="#ask">Ask my resume</a>
-      <a class="btn" href="mailto:s2faarsh@uni-trier.de">Email me</a>
+      <a class="btn" href="mailto:farhanali.arshad217@gmail.com">Email me</a>
     </div>
     <div class="push" id="push"><span class="dot"></span>Last public push: checking GitHub…</div>
   </div>
@@ -336,7 +336,7 @@
 <section id="contact">
   <div class="wrap">
     <div class="label"><span>Contact</span></div>
-    <div class="mail"><a href="mailto:s2faarsh@uni-trier.de" id="mail">s2faarsh@uni-trier.de</a><button id="copy" type="button">Copy</button></div>
+    <div class="mail"><a href="mailto:farhanali.arshad217@gmail.com" id="mail">farhanali.arshad217@gmail.com</a><button id="copy" type="button">Copy</button></div>
     <div class="social">
       <a href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -587,7 +587,7 @@ $('copy').onclick = async () => {
       if (d.answer) history.push({ role: 'user', text: q }, { role: 'model', text: d.answer });
       if (d.model) { $('st-model').textContent = d.model.replace(/^gemini-/, '').replace(/-latest$/, ''); $('st-model').title = d.model; }
       $('st-ms').textContent = (d.ms ?? Math.round(performance.now() - t0)) + ' ms';
-    } catch { text = 'The agent is offline right now. You can email s2faarsh@uni-trier.de.'; }
+    } catch { text = 'The agent is offline right now. You can email farhanali.arshad217@gmail.com.'; }
     a.className = 'a';
     typeOut(a, clean(text), () => { sources(text, a); setBusy(false); log.scrollTop = log.scrollHeight; });
   }
