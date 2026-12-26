@@ -3,552 +3,532 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FarhanAli.ai · AI Engineer</title>
-<meta property="og:title" content="FarhanAli.ai · AI Engineer">
-<meta property="og:description" content="AI Engineer focused on evaluation: AI agents, RAG systems and LLM evaluation.">
+<title>Farhan Ali Arshad · AI Engineer focused on Evaluation</title>
+<meta property="og:title" content="Farhan Ali Arshad · AI Engineer focused on Evaluation">
+<meta property="og:description" content="I build AI agents and RAG systems, then try to break them before real users do.">
 <meta property="og:url" content="https://farhanaliarshad1.github.io">
-<meta name="description" content="Farhan Ali Arshad: AI agents, RAG systems and LLM evaluation. M.Sc. NLP student at the University of Trier.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f17'/><circle cx='9' cy='10' r='3' fill='%2322d3ee'/><circle cx='9' cy='22' r='3' fill='%2322d3ee'/><circle cx='23' cy='16' r='3.5' fill='%23a78bfa'/><path d='M9 10L23 16M9 22L23 16' stroke='%2394a3b8' stroke-width='1.5'/></svg>">
+<meta name="description" content="Farhan Ali Arshad: AI Engineer focused on evaluation of AI agents, RAG systems and LLM applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0f17;
-    --panel: #111827;
-    --line: #1f2937;
-    --text: #e5e7eb;
-    --muted: #94a3b8;
-    --cyan: #22d3ee;
-    --violet: #a78bfa;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
-    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg: #0a0d13; --bg2: #10141c; --line: #1c2330; --text: #e7eaf0; --muted: #8b95a7; --dim: #5d6779;
+    --pass: #3ddc97; --fail: #ff5c7a; --warn: #f5b84b; --accent: #7cc4ff;
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; --sans: 'Inter', system-ui, 'Segoe UI', sans-serif;
+  }
+  :root.light {
+    --bg: #f7f6f2; --bg2: #ffffff; --line: #e3e1da; --text: #161a21; --muted: #5b6475; --dim: #8a90a0;
+    --pass: #0f9f66; --fail: #d93a5b; --warn: #b7791f; --accent: #2563eb;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); transition: background .3s, color .3s; }
+  a { color: inherit; }
+  ::selection { background: var(--pass); color: #000; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 
   /* nav */
-  nav { position: fixed; inset: 0 0 auto 0; z-index: 10; backdrop-filter: blur(10px);
-        background: rgba(11, 15, 23, .7); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  .logo { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--text); }
-  .logo span { color: var(--cyan); }
-  .links a { font-size: 14px; color: var(--muted); margin-left: 24px; transition: color .2s; }
-  .links a:hover { color: var(--text); }
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  nav .links { display: flex; gap: 26px; }
+  nav .links a, .label, .mono { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  nav .links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  nav .links a:hover { color: var(--text); }
+  #theme { font: 600 12px var(--mono); color: var(--text); background: var(--bg2); border: 1px solid var(--line);
+    border-radius: 99px; padding: 7px 14px; cursor: pointer; }
 
   /* hero */
-  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
-  .hero .wrap { position: relative; width: 100%; }
-  .hero-text { max-width: 520px; }
-  .lead, h1 { overflow-wrap: anywhere; }
-  .tag { font-family: var(--mono); font-size: 13px; color: var(--cyan); letter-spacing: .04em; }
-  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; font-weight: 700; margin: 14px 0 18px; letter-spacing: -.02em; }
-  h1 span { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: var(--muted); font-size: 18px; max-width: 460px; }
-  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-  .btn { font-size: 14px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); transition: all .2s; }
-  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
-  .btn.primary { background: var(--cyan); color: #04131a; border-color: var(--cyan); font-weight: 600; }
-  .btn.primary:hover { background: transparent; color: var(--cyan); }
+  .hero { min-height: 78vh; display: flex; align-items: center; padding: 90px 0 60px; }
+  .hero h1 { font: 600 clamp(34px, 7.4vw, 92px)/1.05 var(--mono); letter-spacing: -.03em; min-height: 1.05em; }
+  .hero h1 .ch { display: inline-block; }
+  .hero h1 .bug { color: var(--fail); }
+  .runlog { font: 13px var(--mono); color: var(--dim); margin-top: 18px; min-height: 20px; }
+  .runlog b { color: var(--pass); font-weight: 500; }
+  .lead { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin-top: 26px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn { font: 500 14px var(--sans); padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line);
+    text-decoration: none; background: var(--bg2); transition: transform .15s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--muted); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .push { font: 12px var(--mono); color: var(--dim); margin-top: 30px; }
+  .push a { color: var(--muted); }
+  .push .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--pass);
+    margin-right: 8px; box-shadow: 0 0 10px var(--pass); animation: blink 2s infinite; }
+  @keyframes blink { 50% { opacity: .35 } }
 
-  /* sections */
-  section { padding: 96px 0; border-top: 1px solid var(--line); }
-  .label { font-family: var(--mono); font-size: 13px; color: var(--cyan); margin-bottom: 8px; }
-  h2 { font-size: 30px; font-weight: 650; letter-spacing: -.01em; margin-bottom: 40px; }
+  /* section labels */
+  section { padding: 70px 0; }
+  .label { color: var(--muted); display: flex; align-items: center; gap: 16px; margin-bottom: 34px; }
+  .label::after { content: ""; flex: 1; height: 1px; background: var(--line); order: 1; }
+  .label .hint { order: 2; color: var(--dim); text-transform: none; letter-spacing: .04em; }
+
+  /* work list + eval panel */
+  .work { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+  .card { display: block; padding: 20px 4px; border-bottom: 1px solid var(--line); cursor: default; position: relative;
+    transition: padding .25s; outline: none; }
+  .card:first-child { border-top: 1px solid var(--line); }
+  .card h3 { font: 600 18px var(--sans); display: flex; justify-content: space-between; gap: 12px; }
+  .card h3 .yr { font: 12px var(--mono); color: var(--dim); font-weight: 400; padding-top: 4px; }
+  .card p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+  .card .meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font: 12px var(--mono); }
+  .card .meta a { color: var(--accent); text-decoration: none; }
+  .card .meta a:hover { text-decoration: underline; }
+  .card .meta .tag { color: var(--dim); }
+  .card::before { content: ""; position: absolute; left: -14px; top: 22px; bottom: 22px; width: 2px; background: var(--pass);
+    transform: scaleY(0); transition: transform .25s; }
+  .card.on { padding-left: 14px; }
+  .card.on::before { transform: scaleY(1); }
+  .card.flash { animation: flash 1.6s; }
+  @keyframes flash { 0%, 40% { background: color-mix(in srgb, var(--pass) 14%, transparent); } 100% { background: transparent; } }
+
+  .panel { position: sticky; top: 90px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 30px 80px -40px rgba(0,0,0,.6); }
+  .p-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line);
+    font: 12px var(--mono); color: var(--dim); }
+  .p-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .p-top .st { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+  .p-top .st b { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+  .p-top .st.run b { background: var(--warn); animation: blink .5s infinite; }
+  .p-top .st.ok b { background: var(--pass); }
+  .p-body { padding: 22px; min-height: 380px; font: 13px/1.7 var(--mono); }
+  .p-body .cmd { color: var(--dim); }
+  .p-body .cmd::before { content: "$ "; color: var(--pass); }
+  .p-title { font: 600 15px var(--sans); margin: 10px 0 16px; }
+  .line { opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+  .line.in { opacity: 1; transform: none; }
+  .ok { color: var(--pass); } .bad { color: var(--fail); } .wn { color: var(--warn); } .mu { color: var(--muted); }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .m { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .m b { display: block; font: 700 22px var(--mono); color: var(--text); }
+  .m span { font-size: 11px; color: var(--dim); }
+  .bars { margin-top: 14px; display: grid; gap: 12px; }
+  .bar .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .bar .track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 5px; }
+  .bar .fill { height: 100%; width: 0; border-radius: 4px; background: var(--pass); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .bar .fill.ref { background: var(--dim); }
+  canvas#dots { width: 100%; height: 150px; display: block; margin-top: 6px; }
+  .play { display: flex; gap: 10px; margin-top: 16px; }
+  .play button { font: 12px var(--mono); color: var(--text); background: transparent; border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .play button[aria-pressed="true"] { border-color: var(--pass); color: var(--pass); }
+  .caption { border: 1px dashed var(--line); border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .pipe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .pipe span { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12px; }
+  .pipe em { color: var(--dim); font-style: normal; }
+
+  /* how I evaluate */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--bg2); }
+  .step .n { font: 12px var(--mono); color: var(--pass); }
+  .step h4 { font: 600 16px var(--sans); margin: 10px 0 6px; }
+  .step p { font-size: 14px; color: var(--muted); }
 
   /* experience */
-  .job { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .job:last-child { border-bottom: 0; }
-  .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
-  .job h3 { font-size: 17px; font-weight: 600; }
-  .job .org { color: var(--muted); font-size: 15px; }
-  .job p { margin-top: 8px; color: #cbd5e1; font-size: 15px; }
-  b.num { color: var(--cyan); font-weight: 600; }
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .job:first-of-type { border-top: 1px solid var(--line); }
+  .job .when { font: 12px var(--mono); color: var(--dim); padding-top: 4px; }
+  .job h3 { font: 600 17px var(--sans); }
+  .job .org { color: var(--muted); font-size: 14px; }
+  .job p { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+  .job p b { color: var(--text); font-weight: 600; }
 
-  /* projects */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px;
-          display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
-  .card:hover { transform: translateY(-4px); border-color: #334155; }
-  .card .year { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .card h3 { font-size: 18px; margin: 6px 0 10px; font-weight: 600; }
-  .card p { color: #cbd5e1; font-size: 15px; flex: 1; }
-  .metrics { display: flex; gap: 18px; margin: 16px 0 4px; flex-wrap: wrap; }
-  .metric strong { display: block; font-size: 20px; color: var(--cyan); font-weight: 650; }
-  .metric small { font-size: 12px; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-  .chip { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line);
-          border-radius: 999px; padding: 3px 10px; }
-  .card .go { margin-top: 18px; display: flex; gap: 16px; font-size: 14px; }
-  .go a { color: var(--cyan); }
-  .go a:hover { text-decoration: underline; }
+  /* about */
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; }
+  .ticket { border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); padding: 18px; font: 12.5px/1.9 var(--mono); }
+  .ticket .hd { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 10px; }
+  .ticket .k { color: var(--dim); }
+  .about h3 { font: 600 22px/1.35 var(--sans); margin-bottom: 16px; }
+  .about p { color: var(--muted); margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font: 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; }
 
-  /* research list */
-  .paper { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .paper:last-child { border-bottom: 0; }
-  .paper h3 { font-size: 16px; font-weight: 600; }
-  .paper p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-  .paper a { font-size: 14px; color: var(--cyan); white-space: nowrap; }
+  /* papers */
+  .paper { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .paper:first-of-type { border-top: 1px solid var(--line); }
+  .paper h3 { font: 600 16px var(--sans); }
+  .paper span { font-size: 13px; color: var(--dim); }
+  .paper a { font: 12px var(--mono); color: var(--accent); text-decoration: none; white-space: nowrap; padding-top: 3px; }
 
-  /* skills */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
-  .skills h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+  /* ask */
+  .console { border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); overflow: hidden; }
+  .c-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--dim); }
+  .c-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .c-top .status { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+  .c-top .status b { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); }
+  .c-top .status.busy b { background: var(--warn); animation: blink .5s infinite; }
+  .c-stats { display: flex; gap: 22px; padding: 10px 16px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--dim); }
+  .c-stats span span { color: var(--muted); }
+  #log { height: 300px; overflow-y: auto; padding: 18px; font: 13.5px/1.7 var(--mono); }
+  #log .empty { color: var(--dim); }
+  #log .q { color: var(--text); margin-top: 14px; } #log .q::before { content: "› "; color: var(--pass); }
+  #log .a { color: var(--muted); white-space: pre-wrap; margin-top: 6px; }
+  #log .a.wait { color: var(--dim); }
+  .a.caret::after { content: "▍"; color: var(--pass); animation: blink .8s infinite; }
+  .srcs { font: 12px var(--mono); color: var(--dim); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .srcs button { font: 11px var(--mono); background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+  .prompt { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 12px 16px; font: 14px var(--mono); }
+  .prompt > span { color: var(--pass); }
+  .prompt input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--text); font: 14px var(--mono); }
+  .prompt button { font: 12px var(--mono); background: var(--text); color: var(--bg); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  .prompt button:disabled { opacity: .5; }
+  #sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  #sugg button { font: 12.5px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 6px 13px; cursor: pointer; }
+  #sugg button:hover { color: var(--text); border-color: var(--muted); }
 
-  /* education + contact */
-  .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .contact { text-align: center; }
-  .contact h2 { margin-bottom: 14px; }
-  .contact p { color: var(--muted); margin-bottom: 28px; }
-  .contact .cta { justify-content: center; }
-  footer { text-align: center; color: #475569; font-size: 13px; padding: 28px 0; border-top: 1px solid var(--line); font-family: var(--mono); }
+  /* contact */
+  .mail { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .mail a { font: 600 clamp(24px, 4vw, 40px) var(--sans); text-decoration: none; letter-spacing: -.02em; }
+  #copy { font: 12px var(--mono); color: var(--text); background: var(--bg2); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
+  .social { display: flex; gap: 22px; margin-top: 20px; font-size: 15px; }
+  .social a { color: var(--muted); text-decoration: none; } .social a:hover { color: var(--text); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font: 12px var(--mono); color: var(--dim); }
 
-  /* reveal */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
   .reveal.in { opacity: 1; transform: none; }
 
-  @media (max-width: 820px) {
-    .links { display: none; }
+  @media (max-width: 900px) {
+    .work, .about { grid-template-columns: 1fr; }
+    .panel { position: relative; top: 0; order: -1; }
+    .steps { grid-template-columns: 1fr 1fr; }
     .job { grid-template-columns: 1fr; gap: 4px; }
-    .paper { flex-direction: column; gap: 6px; }
+    nav .links { display: none; }
   }
-
-  /* ask-the-model console */
-  .ask h2 { margin-bottom: 10px; }
-  .ask .sub { color: var(--muted); margin-bottom: 32px; max-width: 560px; }
-  .console { border: 1px solid #263244; border-radius: 16px; background: linear-gradient(180deg, #0e1524, #0b111c);
-    overflow: hidden; box-shadow: 0 0 0 1px rgba(34,211,238,.04), 0 30px 80px -30px rgba(34,211,238,.18); }
-  .c-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line);
-    font: 12px var(--mono); color: var(--muted); }
-  .c-top i { width: 10px; height: 10px; border-radius: 50%; background: #1f2937; display: inline-block; }
-  .c-top .title { margin-left: 8px; }
-  .c-top .status { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-  .c-top .status b { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
-  .c-top .status.busy b { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: pulse .6s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
-  .c-body { display: grid; grid-template-columns: 230px 1fr; min-height: 340px; }
-  .c-side { border-right: 1px solid var(--line); padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
-  .stat { font: 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
-  .stat { gap: 10px; }
-  .stat span:last-child { color: var(--text); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .c-side .note { font-size: 12px; color: #64748b; line-height: 1.5; margin-top: auto; }
-  #log { padding: 18px 22px; overflow-y: auto; max-height: 420px; font-size: 15px; }
-  .q { font: 14px var(--mono); color: var(--cyan); margin: 18px 0 8px; }
-  .q:first-child { margin-top: 0; }
-  .q::before { content: "› "; color: #64748b; }
-  .a { color: #d6deea; white-space: pre-wrap; line-height: 1.65; }
-  .a.caret::after { content: "▍"; color: var(--cyan); animation: pulse .8s infinite; margin-left: 1px; }
-  .a.wait { color: var(--muted); font: 13px var(--mono); }
-  .srcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font: 12px var(--mono); color: #64748b; }
-  .srcs button { font: 12px var(--mono); color: var(--cyan); background: rgba(34,211,238,.07); border: 1px solid rgba(34,211,238,.25);
-    border-radius: 6px; padding: 2px 8px; cursor: pointer; }
-  .srcs button:hover { background: rgba(34,211,238,.16); }
-  .empty { color: #64748b; font: 13px var(--mono); line-height: 1.9; }
-  .prompt { display: flex; align-items: center; border-top: 1px solid var(--line); background: #0a0f19; }
-  .prompt span { font: 16px var(--mono); color: var(--cyan); padding-left: 18px; }
-  .prompt input { flex: 1; background: transparent; border: 0; outline: none; color: var(--text); font: 15px var(--sans); padding: 18px 12px; }
-  .prompt button { margin-right: 10px; background: var(--cyan); color: #04131a; border: 0; border-radius: 8px; padding: 8px 14px;
-    font: 600 13px var(--sans); cursor: pointer; }
-  .prompt button:disabled { opacity: .4; cursor: default; }
-  .sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .sugg button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px;
-    font: 13px var(--sans); cursor: pointer; transition: all .2s; }
-  .sugg button:hover { border-color: var(--cyan); color: var(--cyan); }
-  .flash { animation: flash 1.8s ease; }
-  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 2px var(--cyan), 0 0 40px rgba(34,211,238,.35); } 100% { box-shadow: none; } }
-  @media (max-width: 820px) { .c-body { grid-template-columns: 1fr; } .c-side { border-right: 0; border-bottom: 1px solid var(--line); }
-    .c-side .note { display: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* featured project: Tiny-Kundenservice DE */
-  .tk { --a: #3df2c4; --b: #ff4fd8; --base: #0c0a18; position: relative; margin-bottom: 22px; padding: 1px;
-        border-radius: 20px; background: conic-gradient(from var(--ang, 0deg), #3df2c455, #ff4fd8aa, #7c5cff55, #3df2c4aa, #3df2c455);
-        animation: tkspin 8s linear infinite; }
-  @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-  @keyframes tkspin { to { --ang: 360deg; } }
-  .tk.card { display: block; padding: 1px; border: 0; }
-  .tk.card:hover { transform: none; }
-  .tk-in > * { min-width: 0; }
-  .tk-in { border-radius: 19px; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr;
-           background: radial-gradient(70% 90% at 100% 0%, rgba(255,79,216,.16), transparent 60%),
-                       radial-gradient(60% 80% at 0% 100%, rgba(61,242,196,.12), transparent 60%), var(--base); }
-  .tk-l { padding: 34px 34px 30px; display: flex; flex-direction: column; }
-  .tk-r { padding: 30px 30px 26px; border-left: 1px solid #231d3a; background: rgba(8,6,18,.45); display: flex; flex-direction: column; gap: 18px; }
-  .tk-kick { font: 12px var(--mono); color: var(--a); letter-spacing: .04em; display: flex; gap: 10px; align-items: center; }
-  .tk-kick b { font-weight: 600; color: var(--base); background: linear-gradient(90deg, var(--a), var(--b)); padding: 2px 8px; border-radius: 999px; }
-  .tk h3 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin: 14px 0 6px; font-weight: 700;
-           background: linear-gradient(90deg, #fff 30%, var(--a) 70%, var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tk .tk-sub { color: #c4bddf; font-size: 16px; margin-bottom: 18px; flex: 0; }
-  .tk ul { list-style: none; display: grid; gap: 10px; margin: 0 0 18px; padding: 0; }
-  .tk li { position: relative; padding-left: 20px; color: #d6d1ea; font-size: 14.5px; line-height: 1.55; }
-  .tk li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px;
-                   background: linear-gradient(135deg, var(--a), var(--b)); transform: rotate(45deg); }
-  .tk li b { color: #fff; font-weight: 600; }
-  .tk .chips { margin-top: auto; }
-  .tk .chip { border-color: #2e2650; color: #b3aad6; }
-  .tk-go { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-  .tk-go a { font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: 1px solid #3a3160; color: #eee; transition: .2s; }
-  .tk-go a.pri { border: 0; color: #0c0a18; background: linear-gradient(90deg, var(--a), var(--b)); }
-  .tk-go a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(255,79,216,.6); }
-  #tkwave { width: 100%; height: 120px; display: block; }
-  .tk-play { display: flex; gap: 10px; flex-wrap: wrap; }
-  .tk-play button { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 8px; border-radius: 999px; cursor: pointer;
-                    background: #171230; border: 1px solid #2e2650; color: #eee; font: 600 13px var(--sans); transition: .2s; }
-  .tk-play button i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px;
-                      color: #0c0a18; background: linear-gradient(135deg, var(--a), var(--b)); }
-  .tk-play button span { color: #8d84b0; font-weight: 400; font-family: var(--mono); font-size: 12px; }
-  .tk-play button[aria-pressed=true] { border-color: var(--b); box-shadow: 0 0 0 3px rgba(255,79,216,.15); }
-  .tk-lbl { font: 11px var(--mono); color: #8d84b0; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; display: flex; justify-content: space-between; }
-  .tk-lbl em { font-style: normal; color: #c4bddf; text-transform: none; letter-spacing: 0; }
-  .tk-big { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 14px; color: #c4bddf; }
-  .tk-big strong { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
-  .tk-track { height: 12px; border-radius: 6px; background: #1d1838; position: relative; overflow: hidden; }
-  .tk-track i { position: absolute; inset: 0 auto 0 0; width: 0; min-width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--a), var(--b));
-                box-shadow: 0 0 14px var(--b); min-width: 6px; transition: width 1.4s cubic-bezier(.2,.8,.2,1) .2s; }
-  .tk-row { display: grid; grid-template-columns: 62px 1fr 88px; gap: 10px; align-items: center; font-size: 12.5px; margin-top: 7px; }
-  .tk-row > span:first-child { color: #8d84b0; font-family: var(--mono); }
-  .tk-row > span:last-child { text-align: right; font-family: var(--mono); color: #ddd; }
-  .tk-bar { height: 8px; border-radius: 4px; background: #1d1838; overflow: hidden; }
-  .tk-bar i { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 1.2s cubic-bezier(.2,.8,.2,1) .3s; }
-  .tk-bar i.me { background: linear-gradient(90deg, var(--a), var(--b)); }
-  .tk-bar i.pp { background: #4b4470; }
-  .tk.in .tk-track i, .tk.in .tk-bar i { width: var(--w); }
-  .tk-cmp { display: grid; gap: 12px; }
-  .tk-note { font-size: 11.5px; color: #6f6893; font-family: var(--mono); margin-top: auto; }
-  @media (max-width: 900px) { .tk-in { grid-template-columns: 1fr; } .tk-r { border-left: 0; border-top: 1px solid #231d3a; } .tk-l { padding: 26px 22px; } .tk-r { padding: 24px 22px; } }
-  @media (prefers-reduced-motion: reduce) { .tk { animation: none; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .metrics { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .reveal, .line { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">FarhanAli<span>.ai</span></a>
-    <div class="links">
-      <a href="#ask">Ask</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
+    <div class="links"><a href="#work">Work</a><a href="#evals">Evals</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#ask">Ask</a><a href="#contact">Contact</a></div>
+    <button id="theme" type="button">Light mode</button>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="hero-text">
-      <div class="tag">AI ENGINEER · AGENT EVALUATION · AGENTIC AI · RAG</div>
-      <h1>Farhan Ali <span>Arshad</span></h1>
-      <p class="lead">AI Engineer focused on evaluation. I build and evaluate AI agents and RAG systems, testing decision making, retrieval accuracy and response quality before real users depend on them.</p>
-      <div class="cta">
-        <a class="btn primary" href="#ask">Ask my resume</a>
-        <a class="btn" href="#projects">Projects</a>
-        <a class="btn" href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+    <h1 id="name" aria-label="Farhan Ali Arshad">Farhan Ali Arshad</h1>
+    <div class="runlog" id="runlog" aria-hidden="true"></div>
+    <p class="lead"><strong>AI Engineer focused on evaluation.</strong> I build AI agents and RAG systems, then try to break them with test cases, adversarial scenarios and clear metrics, so they work before real users depend on them.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="#ask">Ask my resume</a>
+      <a class="btn" href="mailto:s2faarsh@uni-trier.de">Email me</a>
     </div>
+    <div class="push" id="push"><span class="dot"></span>Last public push: checking GitHub…</div>
   </div>
 </header>
 
-
-<section id="ask" class="ask">
+<section id="work">
   <div class="wrap">
-    <div class="label">// ask the model</div>
-    <h2>Ask my resume</h2>
-    <p class="sub">A small agent that answers only from my CV. It links each answer to where the facts are on this page, and says so when it doesn't know.</p>
-    <div class="console reveal">
-      <div class="c-top"><i></i><i></i><i></i><span class="title">farhan-agent · grounded on CV</span>
-        <span class="status" id="status"><b></b><span id="status-t">ready</span></span></div>
-      <div class="c-body">
-        <div class="c-side">
-          <div class="stat"><span>model</span><span id="st-model">flash</span></div>
-          <div class="stat"><span>latency</span><span id="st-ms">–</span></div>
-          <div class="stat"><span>context</span><span>CV only</span></div>
-          <div class="note">Backend: Vercel function → Gemini. The API key stays on the server.</div>
-        </div>
-        <div id="log"><div class="empty">Ask about experience, projects, skills or education.<br>Try one of the questions below ↓</div></div>
+    <div class="label"><span>Work</span><span class="hint" id="hint">Hover one and watch the eval run</span></div>
+    <div class="work">
+      <div class="list">
+        <article class="card reveal" data-p="argus" tabindex="0">
+          <h3>ARGUS: Agent Authorization Gateway <span class="yr">2026</span></h3>
+          <p>Checks what an AI agent intends to do and blocks unauthorized actions before they run. Team project at the AI Agent Olympics, Milan AI Week. I built the backend.</p>
+          <div class="meta"><a href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">Code ↗</a><a href="https://argus-gateway.vercel.app" target="_blank" rel="noopener">Demo ↗</a><span class="tag">agents · security · FastAPI · Redis</span></div>
+        </article>
+        <article class="card reveal" data-p="tts" tabindex="0" id="tiny">
+          <h3>Tiny-Kundenservice DE <span class="yr">2026</span></h3>
+          <p>A 21.4 MB German text-to-speech model for customer service that runs on a laptop CPU, benchmarked against Piper.</p>
+          <div class="meta"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Code ↗</a><a href="https://tiny-kundenservice-de.vercel.app/" target="_blank" rel="noopener">Demo ↗</a><span class="tag">TTS · PyTorch · ONNX · Whisper eval</span></div>
+        </article>
+        <article class="card reveal" data-p="harm" tabindex="0">
+          <h3>German Harmful Content Detection <span class="yr">2025</span></h3>
+          <p>Transformers vs. multi-task BERT vs. LLM prompting on German fake news, hate speech and toxicity, with SHAP to expose shortcut learning.</p>
+          <div class="meta"><a href="https://github.com/farhanaliarshad1/german-harmful-content-detection" target="_blank" rel="noopener">Code ↗</a><a href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a><span class="tag">transformers · LLMs · SHAP</span></div>
+        </article>
+        <article class="card reveal" data-p="cap" tabindex="0">
+          <h3>Image Captioning: CNN to Transformers <span class="yr">2024</span></h3>
+          <p>Seminar paper comparing CNN-RNN and Transformer captioning models, with a VGG16 + LSTM caption generator in TensorFlow and Keras.</p>
+          <div class="meta"><a href="https://github.com/farhanaliarshad1/image-captioning-cnn-to-transformers" target="_blank" rel="noopener">Code ↗</a><a href="https://github.com/farhanaliarshad1/image-captioning-cnn-to-transformers/blob/main/paper/Image_Captioning_Transforming_Objects_into_Words.pdf" target="_blank" rel="noopener">Paper ↗</a><span class="tag">vision · NLP · Keras</span></div>
+        </article>
       </div>
-      <form class="prompt" id="ask-form"><span>›</span>
-        <input id="ask-in" maxlength="500" autocomplete="off" aria-label="Ask a question about Farhan">
-        <button id="ask-go">Run ⏎</button></form>
+
+      <aside class="panel" aria-live="polite">
+        <div class="p-top"><i></i><i></i><i></i><span id="p-name">eval-runner</span><span class="st" id="p-st"><b></b><span id="p-st-t">idle</span></span></div>
+        <div class="p-body" id="p-body"></div>
+      </aside>
     </div>
-    <div class="sugg" id="sugg">
-      <button>What has Farhan built with AI agents?</button>
-      <button>Show RAG results with numbers</button>
-      <button>Where has Farhan worked?</button>
-      <button>Is Farhan a fit for an LLM evaluation role?</button>
+  </div>
+</section>
+
+<section id="evals">
+  <div class="wrap">
+    <div class="label"><span>How I evaluate</span><span class="hint">Same habits as software QA, applied to AI</span></div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h4>Fix the test set</h4><p>Defined test cases and held-out data that never change between runs, so results can be compared.</p></div>
+      <div class="step reveal"><div class="n">02</div><h4>Beat a baseline</h4><p>Every number is measured against something: Piper for speech, a baseline retriever for RAG.</p></div>
+      <div class="step reveal"><div class="n">03</div><h4>Break it on purpose</h4><p>Adversarial scenarios and hard cases, because agents fail in ways normal inputs never show.</p></div>
+      <div class="step reveal"><div class="n">04</div><h4>Run it again</h4><p>Regression checks before each release, with logs that show where a run went wrong.</p></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <div class="label">// experience</div>
-    <h2>Where I've worked</h2>
-
-    <div class="job reveal">
-      <div class="when">Apr 2026 – Jul 2026</div>
-      <div>
-        <h3>AI Engineer Intern</h3>
-        <div class="org">Focus AI · Luxembourg</div>
-        <p>Built n8n pipelines that read scanned documents with OCR, classify them with AI and route each one to the right workflow. Cut clients' manual processing time by <b class="num">over 70%</b>.</p>
-      </div>
-    </div>
-
-    <div class="job reveal">
-      <div class="when">Aug 2024 – Apr 2025</div>
-      <div>
-        <h3>Software Automation Engineer (Working Student)</h3>
-        <div class="org">Xplain Data GmbH · Munich, Germany</div>
-        <p>Automated 100+ regression tests in Python and Playwright and integrated 60+ end-to-end tests into Jenkins CI/CD. Release validation went from <b class="num">4 days to 8 hours</b>.</p>
-      </div>
-    </div>
-
-    <div class="job reveal">
-      <div class="when">Feb 2021 – Apr 2023</div>
-      <div>
-        <h3>Software QA Engineer</h3>
-        <div class="org">Computan · Canada (Remote)</div>
-        <p>Built a Cypress test automation framework in JavaScript for enterprise applications. Test coverage rose from <b class="num">40% to 70%</b>.</p>
-      </div>
-    </div>
+    <div class="label"><span>Experience</span></div>
+    <div class="job reveal"><div class="when">Apr 2026 – Jul 2026</div><div><h3>AI Engineer Intern</h3><div class="org">Focus AI · Luxembourg</div>
+      <p>Tested AI agent outputs against defined test cases in a separate test environment before each release. Built OCR and AI document routing pipelines in n8n that cut clients' manual processing time by <b>over 70%</b>.</p></div></div>
+    <div class="job reveal"><div class="when">Aug 2024 – Apr 2025</div><div><h3>Software Automation Engineer (Working Student)</h3><div class="org">Xplain Data GmbH · Munich, Germany</div>
+      <p>Automated <b>100+</b> regression tests in Python and Playwright and added <b>60+</b> end to end tests to Jenkins CI/CD. Manual QA effort down <b>45%</b>, test coverage up <b>40%</b>.</p></div></div>
+    <div class="job reveal"><div class="when">Feb 2021 – Apr 2023</div><div><h3>Software QA Engineer</h3><div class="org">Computan · Canada (Remote)</div>
+      <p>Built a Cypress test automation framework for enterprise web applications, raising coverage from <b>40% to 70%</b>. Tested REST and GraphQL APIs with Postman and Cypress.</p></div></div>
+    <div class="job reveal"><div class="when">2024 – 2027</div><div><h3>M.Sc. Natural Language Processing</h3><div class="org">University of Trier, Germany</div></div></div>
+    <div class="job reveal"><div class="when">2015 – 2019</div><div><h3>B.Sc. Software Engineering</h3><div class="org">University of Gujrat, Pakistan</div></div></div>
   </div>
 </section>
 
-<section id="projects">
+<section id="about">
   <div class="wrap">
-    <div class="label">// projects</div>
-
-    <article class="card tk reveal" id="tiny">
-      <div class="tk-in">
-        <div class="tk-l">
-          <div class="tk-kick"><b>Featured</b> 2026 · Speech AI · Open source</div>
-          <h3>Tiny-Kundenservice DE</h3>
-          <p class="tk-sub">CPU-only German text-to-speech for customer service.</p>
-          <ul>
-            <li>Fine-tuned a <b>4.5M-parameter</b> TTS model (<b>21.4 MB</b> ONNX, two voices) in two stages on <b>4,350</b> synthetic clips (general German, then customer service), using PyTorch on an 8 GB laptop GPU.</li>
-            <li>Runs <b>107× faster than real time</b> on a laptop CPU with <b>39 ms</b> median latency: <b>4.7× faster than Piper</b> at one third of the size, with a lower word error rate (<b>2.2%</b> vs 3.8%).</li>
-            <li>Built a German text normalizer that writes out prices, dates, phone and ticket numbers, e-mail addresses and URLs; <b>95–96%</b> of 100 hard cases pass when a clip counts as failed only if two independent speech recognizers both reject it.</li>
-            <li>Served through a <b>FastAPI</b> backend that sends measured timing headers, with a side-by-side comparison web app; Apache-2.0 licensed.</li>
-          </ul>
-          <div class="chips"><span class="chip">TTS</span><span class="chip">PyTorch</span><span class="chip">ONNX</span><span class="chip">FastAPI</span><span class="chip">Whisper eval</span></div>
-          <div class="tk-go">
-            <a class="pri" href="https://tiny-kundenservice-de.vercel.app/" target="_blank" rel="noopener">Live demo →</a>
-            <a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Code →</a>
-          </div>
-        </div>
-        <div class="tk-r">
-          <div>
-            <div class="tk-lbl">Listen <em id="tkstate">press play</em></div>
-            <canvas id="tkwave" aria-hidden="true"></canvas>
-            <div class="tk-play">
-              <button type="button" data-src="assets/audio/de-support-f.mp3" aria-pressed="false"><i>▶</i>Female voice <span>0:06</span></button>
-              <button type="button" data-src="assets/audio/de-support-m.mp3" aria-pressed="false"><i>▶</i>Male voice <span>0:06</span></button>
-            </div>
-          </div>
-          <div>
-            <div class="tk-lbl">Laptop CPU, no GPU</div>
-            <div class="tk-big"><strong>0.56 s</strong> to generate 1 min of speech</div>
-            <div class="tk-track" title="0.56 s of compute against 60 s of audio"><i style="--w:0.93%"></i></div>
-            <div class="tk-row" style="margin-top:6px"><span>compute</span><span></span><span>1 min audio</span></div>
-          </div>
-          <div class="tk-cmp">
-            <div class="tk-lbl">vs. Piper</div>
-            <div>
-              <div class="tk-row"><span>speed</span><div class="tk-bar"><i class="me" style="--w:100%"></i></div><span>4.7×</span></div>
-              <div class="tk-row"><span></span><div class="tk-bar"><i class="pp" style="--w:21%"></i></div><span>Piper 1×</span></div>
-            </div>
-            <div>
-              <div class="tk-row"><span>size</span><div class="tk-bar"><i class="me" style="--w:33%"></i></div><span>21.4 MB</span></div>
-              <div class="tk-row"><span></span><div class="tk-bar"><i class="pp" style="--w:100%"></i></div><span>Piper 3×</span></div>
-            </div>
-            <div>
-              <div class="tk-row"><span>WER</span><div class="tk-bar"><i class="me" style="--w:58%"></i></div><span>2.2%</span></div>
-              <div class="tk-row"><span></span><div class="tk-bar"><i class="pp" style="--w:100%"></i></div><span>Piper 3.8%</span></div>
-            </div>
-          </div>
-          <div class="tk-note">Measured on an AMD Ryzen 7 laptop, 4 threads · lower is better for size and WER</div>
-        </div>
+    <div class="label"><span>About</span></div>
+    <div class="about">
+      <div class="ticket reveal">
+        <div class="hd"><span>BUG-0001</span><span class="ok">● fixed</span></div>
+        <div><span class="k">reporter </span> Farhan</div>
+        <div><span class="k">found    </span> before release</div>
+        <div><span class="k">users hit</span> 0 times</div>
+        <div><span class="k">status   </span> <span class="ok">closed</span></div>
+        <div class="mu" style="margin-top:8px">My favourite kind of ticket.</div>
       </div>
-    </article>
-    <div class="grid">
-
-      <article class="card reveal">
-        <div class="year">2026 · AI Agent Olympics, Milan AI Week</div>
-        <h3>ARGUS: Agent Authorization Gateway</h3>
-        <p>Backend of a security gateway that checks an AI agent's intended action and blocks unauthorized ones before they run.</p>
-        <div class="metrics">
-          <div class="metric"><strong>40+</strong><small>adversarial scenarios</small></div>
-          <div class="metric"><strong>&lt;200 ms</strong><small>real-time alerts</small></div>
-        </div>
-        <div class="chips"><span class="chip">AI Agents</span><span class="chip">Python</span><span class="chip">FastAPI</span></div>
-        <div class="go">
-          <a href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">Code →</a>
-          <a href="https://argus-gateway.vercel.app" target="_blank" rel="noopener">Demo →</a>
-        </div>
-      </article>
-
-
-      <article class="card reveal">
-        <div class="year">2026</div>
-        <h3>RAG Evaluation &amp; Benchmarking</h3>
-        <p>Held-out benchmark for hybrid search (dense vectors, BM25, Reciprocal Rank Fusion) with cross-encoder reranking and automated RAGAS evaluation over 50+ queries.</p>
-        <div class="metrics">
-          <div class="metric"><strong>100%</strong><small>Recall@3</small></div>
-          <div class="metric"><strong>96%</strong><small>MRR</small></div>
-          <div class="metric"><strong>+13.6%</strong><small>recall vs. baseline</small></div>
-        </div>
-        <div class="chips"><span class="chip">RAG</span><span class="chip">BM25</span><span class="chip">Reranking</span><span class="chip">RAGAS</span></div>
-      </article>
-
-      <article class="card reveal">
-        <div class="year">2026 · RAG + MCP</div>
-        <h3>Enterprise Knowledge Brain</h3>
-        <p>Turns PDFs, Markdown and Notion pages into a searchable knowledge base that answers questions with cited sources. Hybrid search (vectors + BM25, fused with RRF), served as a FastAPI REST API and as an MCP server for AI assistants.</p>
-        <div class="chips"><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">BM25</span><span class="chip">MCP</span><span class="chip">FastAPI</span></div>
-      </article>
-
-      <article class="card reveal">
-        <div class="year">2026 · Healthcare RAG</div>
-        <h3>MediRAG: Clinical Assistant</h3>
-        <p>Retrieves from WHO and NICE guidelines, OpenFDA drug labels and MedQA cases, fuses results with RRF, applies safety guardrails and returns structured, source-cited briefs validated with Pydantic.</p>
-        <div class="chips"><span class="chip">ChromaDB</span><span class="chip">GPT-4o-mini</span><span class="chip">Pydantic</span><span class="chip">Next.js</span></div>
-        <div class="go">
-          <a href="https://github.com/farhanaliarshad1/MediRAG" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="year">2025 · M.Sc. research</div>
-        <h3>German Harmful Content Detection</h3>
-        <p>Compared single-task transformers, a multi-task BERT, mT5 and LLM prompting on German fake news, hate speech and toxicity data. Used SHAP to expose shortcut learning.</p>
-        <div class="metrics">
-          <div class="metric"><strong>91%</strong><small>accuracy (fake news, toxicity)</small></div>
-        </div>
-        <div class="chips"><span class="chip">Transformers</span><span class="chip">Llama 3</span><span class="chip">SHAP</span></div>
-        <div class="go">
-          <a href="https://github.com/farhanaliarshad1/german-harmful-content-detection" target="_blank" rel="noopener">Code →</a>
-          <a href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper →</a>
-        </div>
-      </article>
-
+      <div class="reveal">
+        <h3>I've always liked finding the bug before the user does.</h3>
+        <p>I started my career in software QA, writing Cypress and Playwright tests for enterprise web applications and chasing production bugs down to their root cause. The best part was never the bug itself. It was helping a team ship something that simply works for the people who use it.</p>
+        <p>Today I bring the same mindset to AI. Agents fail in new ways: they pick the wrong tool, retrieve the wrong document or give a confident answer that is wrong. So I build AI agents and RAG systems, and then I try to break them, so teams can ship AI their users can rely on.</p>
+        <div class="chips"><span>LangGraph</span><span>LangChain</span><span>MCP</span><span>RAGAS</span><span>Langfuse</span><span>OpenAI / Gemini APIs</span><span>PyTorch</span><span>Hugging Face</span><span>FastAPI</span><span>Docker</span><span>Playwright</span><span>Cypress</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="research">
   <div class="wrap">
-    <div class="label">// research</div>
-    <h2>Papers</h2>
-
-    <div class="paper reveal">
-      <div>
-        <h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3>
-        <p>2025 · University of Trier</p>
-      </div>
-      <a href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Read paper →</a>
-    </div>
-    <div class="paper reveal">
-      <div>
-        <h3>Image Captioning: Transforming Objects into Words</h3>
-        <p>2024 · Seminar paper, University of Trier · CNN-RNN vs. Transformer models, VGG16 + LSTM experiment</p>
-      </div>
-      <a href="https://github.com/farhanaliarshad1/image-captioning-cnn-to-transformers/blob/main/paper/Image_Captioning_Transforming_Objects_into_Words.pdf" target="_blank" rel="noopener">Read paper →</a>
-    </div>
-    <div class="paper reveal">
-      <div>
-        <h3>Fake News Detection: Current Trends and Innovative Methodologies</h3>
-        <p>2024 · Seminar paper, University of Trier · transformer and LLM-agent detection, propaganda-aware method</p>
-      </div>
-      <a href="https://github.com/farhanaliarshad1/fake-news-detection-trends-methodologies/blob/main/paper/Fake_News_Detection_Current_Trends_and_Innovative_Methodologies.pdf" target="_blank" rel="noopener">Read paper →</a>
-    </div>
+    <div class="label"><span>Research</span></div>
+    <div class="paper reveal"><div><h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3><span>2025 · University of Trier</span></div><a href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
+    <div class="paper reveal"><div><h3>Image Captioning: Transforming Objects into Words</h3><span>2024 · Seminar paper, University of Trier</span></div><a href="https://github.com/farhanaliarshad1/image-captioning-cnn-to-transformers/blob/main/paper/Image_Captioning_Transforming_Objects_into_Words.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
+    <div class="paper reveal"><div><h3>Fake News Detection: Current Trends and Innovative Methodologies</h3><span>2024 · Seminar paper, University of Trier</span></div><a href="https://github.com/farhanaliarshad1/fake-news-detection-trends-methodologies/blob/main/paper/Fake_News_Detection_Current_Trends_and_Innovative_Methodologies.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
   </div>
 </section>
 
-<section id="skills">
+<section id="ask">
   <div class="wrap">
-    <div class="label">// skills</div>
-    <h2>Tools I use</h2>
-    <div class="skills">
-      <div class="reveal">
-        <h3>Agents &amp; LLMs</h3>
-        <div class="chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Tool Calling</span><span class="chip">MCP</span><span class="chip">OpenAI API</span><span class="chip">Gemini API</span><span class="chip">Ollama</span></div>
-      </div>
-      <div class="reveal">
-        <h3>RAG &amp; Retrieval</h3>
-        <div class="chips"><span class="chip">LlamaIndex</span><span class="chip">FAISS</span><span class="chip">Pinecone</span><span class="chip">Hybrid Search</span><span class="chip">Reranking</span></div>
-      </div>
-      <div class="reveal">
-        <h3>ML &amp; Evaluation</h3>
-        <div class="chips"><span class="chip">PyTorch</span><span class="chip">Hugging Face</span><span class="chip">scikit-learn</span><span class="chip">RAGAS</span><span class="chip">Langfuse</span><span class="chip">SHAP</span></div>
-      </div>
-      <div class="reveal">
-        <h3>Engineering</h3>
-        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">n8n</span><span class="chip">Playwright</span></div>
-      </div>
+    <div class="label"><span>Ask my resume</span><span class="hint">A small agent grounded only on my CV</span></div>
+    <div class="console reveal">
+      <div class="c-top"><i></i><i></i><i></i><span>farhan-agent · grounded on CV</span><span class="status" id="status"><b></b><span id="status-t">ready</span></span></div>
+      <div class="c-stats"><span>model <span id="st-model">flash</span></span><span>latency <span id="st-ms">–</span></span><span>context <span>CV only</span></span></div>
+      <div id="log"><div class="empty">Ask about experience, projects, skills or education. It says so when it doesn't know.</div></div>
+      <form class="prompt" id="ask-form"><span>›</span><input id="ask-in" maxlength="500" autocomplete="off" aria-label="Ask a question about Farhan"><button id="ask-go">Run ⏎</button></form>
+    </div>
+    <div id="sugg">
+      <button type="button">How does Farhan evaluate AI agents?</button>
+      <button type="button">Tell me about ARGUS</button>
+      <button type="button">Where has Farhan worked?</button>
+      <button type="button">Is Farhan a fit for an LLM evaluation role?</button>
     </div>
   </div>
 </section>
 
-<section id="education">
+<section id="contact">
   <div class="wrap">
-    <div class="label">// education</div>
-    <h2>Education</h2>
-    <div class="edu">
-      <div class="card reveal">
-        <div class="year">2024 – Present</div>
-        <h3>M.Sc. Natural Language Processing</h3>
-        <p>University of Trier, Germany</p>
-      </div>
-      <div class="card reveal">
-        <div class="year">2015 – 2019</div>
-        <h3>B.Sc. Software Engineering</h3>
-        <p>University of Gujrat, Pakistan</p>
-      </div>
+    <div class="label"><span>Contact</span></div>
+    <div class="mail"><a href="mailto:s2faarsh@uni-trier.de" id="mail">s2faarsh@uni-trier.de</a><button id="copy" type="button">Copy</button></div>
+    <div class="social">
+      <a href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.kaggle.com/farhanaliarshad" target="_blank" rel="noopener">Kaggle ↗</a>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap reveal">
-    <div class="label">// contact</div>
-    <h2>Get in touch</h2>
-    <p>The fastest way to reach me is by email or LinkedIn.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:s2faarsh@uni-trier.de">s2faarsh@uni-trier.de</a>
-      <a class="btn" href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</section>
-
-
-<footer>© <span id="yr"></span> FarhanAli.ai · Farhan Ali Arshad</footer>
+<footer><div class="wrap">© <span id="yr"></span> Farhan Ali Arshad · tested before shipping</div></footer>
 
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+$('yr').textContent = new Date().getFullYear();
+
+// theme
+(() => {
+  const root = document.documentElement, b = $('theme');
+  const set = l => { root.classList.toggle('light', l); b.textContent = l ? 'Dark mode' : 'Light mode'; };
+  set(localStorage.getItem('theme') === 'light');
+  b.onclick = () => { const l = !root.classList.contains('light'); localStorage.setItem('theme', l ? 'light' : 'dark'); set(l); };
+})();
+
+// hero: the name starts "buggy" and gets fixed letter by letter
+(() => {
+  const el = $('name'), log = $('runlog'), text = el.textContent, glyphs = '#%&$@!?*<>/\\=+';
+  if (reduce) { log.innerHTML = '<b>✓</b> all checks passed'; return; }
+  el.innerHTML = [...text].map(c => c === ' ' ? ' ' : `<span class="ch bug">${glyphs[Math.random() * glyphs.length | 0]}</span>`).join('');
+  const spans = [...el.querySelectorAll('.ch')], letters = [...text].filter(c => c !== ' ');
+  const order = spans.map((_, i) => i).sort(() => Math.random() - .5);
+  let fixed = 0;
+  const scramble = setInterval(() => spans.forEach(s => { if (s.classList.contains('bug')) s.textContent = glyphs[Math.random() * glyphs.length | 0]; }), 70);
+  const step = () => {
+    const i = order[fixed]; spans[i].textContent = letters[i]; spans[i].classList.remove('bug'); fixed++;
+    log.textContent = `running checks · ${spans.length - fixed} bugs left`;
+    if (fixed < spans.length) setTimeout(step, 55);
+    else { clearInterval(scramble); log.innerHTML = `<b>✓</b> ${spans.length}/${spans.length} checks passed · 0 bugs reached the user`; }
+  };
+  setTimeout(step, 500);
+})();
+
+// last public push, straight from the GitHub API
+fetch('https://api.github.com/users/farhanaliarshad1/repos?sort=pushed&per_page=10')
+  .then(r => r.json()).then(rs => {
+    const r = rs.filter(x => !x.fork && x.name !== 'farhanaliarshad1')[0]; if (!r) throw 0;
+    const d = new Date(r.pushed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    $('push').innerHTML = `<span class="dot"></span>Last public push: <a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a>, ${d}`;
+  }).catch(() => { $('push').innerHTML = '<span class="dot"></span>Building and testing on <a href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub</a>'; });
 
 // scroll reveal
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { threshold: 0.12 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// ask-the-model console
+// eval runner: each project runs its own (real) evaluation numbers
+(() => {
+  const body = $('p-body'), st = $('p-st'), stT = $('p-st-t'), pname = $('p-name');
+  let token = 0, current = null, audio = null;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const status = (s, t) => { st.className = 'st ' + s; stT.textContent = t; };
+  function line(html, cls = '') { const d = document.createElement('div'); d.className = 'line ' + cls; d.innerHTML = html; body.appendChild(d); requestAnimationFrame(() => d.classList.add('in')); return d; }
+  function count(el, to, dec = 0, suf = '') {
+    if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
+    const t0 = performance.now();
+    (function f(now) { const k = Math.min(1, (now - t0) / 900), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  function metrics(list) {
+    const g = document.createElement('div'); g.className = 'metrics line'; body.appendChild(g);
+    list.forEach(([v, dec, suf, lab]) => { const m = document.createElement('div'); m.className = 'm'; m.innerHTML = `<b>0</b><span>${lab}</span>`; g.appendChild(m); count(m.querySelector('b'), v, dec, suf); });
+    requestAnimationFrame(() => g.classList.add('in'));
+  }
+  function bars(list) {
+    const g = document.createElement('div'); g.className = 'bars line'; body.appendChild(g);
+    list.forEach(([lab, val, pct, ref]) => { const b = document.createElement('div'); b.className = 'bar';
+      b.innerHTML = `<div class="row"><span>${lab}</span><span>${val}</span></div><div class="track"><div class="fill${ref ? ' ref' : ''}"></div></div>`; g.appendChild(b);
+      setTimeout(() => b.querySelector('.fill').style.width = pct + '%', reduce ? 0 : 60); });
+    requestAnimationFrame(() => g.classList.add('in'));
+  }
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  const RUNS = {
+    async idle(t) {
+      pname.textContent = 'eval-runner'; status('', 'idle');
+      line('pick a project on the left', 'cmd');
+      line('<span class="mu">Each one runs its evaluation here, with the numbers from the repo.</span>');
+      await wait(400); if (t !== token) return;
+      line('<span class="ok">✓</span> argus · 2,240 scenarios');
+      line('<span class="ok">✓</span> tiny-kundenservice · WER vs. Piper');
+      line('<span class="ok">✓</span> harmful-content · 7 models compared');
+      line('<span class="ok">✓</span> image-captioning · CNN-RNN vs. Transformer');
+    },
+    async argus(t) {
+      pname.textContent = 'argus-gateway'; status('run', 'running');
+      line('eval argus-gateway · randomized scenarios', 'cmd');
+      line('<div class="p-title">Does the gateway block every unauthorized action?</div>');
+      const c = document.createElement('canvas'); c.id = 'dots'; const holder = line(''); holder.appendChild(c);
+      const d = Math.min(devicePixelRatio || 1, 2), W = c.clientWidth, H = c.clientHeight; c.width = W * d; c.height = H * d;
+      const x = c.getContext('2d'); x.scale(d, d);
+      const cols = 70, rows = 32, n = 2240, sx = W / cols, sy = H / rows, col = css('--pass'), off = css('--line');
+      for (let i = 0; i < n; i++) { x.fillStyle = off; x.fillRect((i % cols) * sx, (i / cols | 0) * sy, sx - 1.5, sy - 1.5); }
+      const counter = line('<span class="mu">scenarios run: <b class="ok" id="sc">0</b> / 2,240</span>');
+      let done = 0;
+      await new Promise(res => { (function f() {
+        if (t !== token) return res(); const k = reduce ? n : Math.min(n, done + 48);
+        x.fillStyle = col; for (let i = done; i < k; i++) x.fillRect((i % cols) * sx, (i / cols | 0) * sy, sx - 1.5, sy - 1.5);
+        done = k; const sc = $('sc'); if (sc) sc.textContent = done.toLocaleString('en');
+        if (done < n) requestAnimationFrame(f); else res(); })(); });
+      if (t !== token) return;
+      metrics([[100, 0, '%', 'recall · no missed attacks'], [90, 0, '%', 'precision'], [92.86, 2, '%', 'accuracy']]);
+      await wait(900); if (t !== token) return;
+      line('<span class="ok">✓ passed</span> <span class="mu">· real-time alerts under 200 ms</span>'); status('ok', 'passed');
+    },
+    async tts(t) {
+      pname.textContent = 'tiny-kundenservice-tts'; status('run', 'running');
+      line('eval tiny-kundenservice-tts · held-out test set', 'cmd');
+      line('<div class="p-title">Smaller and faster than Piper, without losing accuracy?</div>');
+      await wait(300); if (t !== token) return;
+      bars([['word error rate · Tiny', '2.2%', 2.2 / 3.84 * 100], ['word error rate · Piper (thorsten)', '3.8%', 100, 1]]);
+      await wait(700); if (t !== token) return;
+      bars([['median latency · Tiny', '39 ms', 39 / 209 * 100], ['median latency · Piper (thorsten)', '209 ms', 100, 1]]);
+      await wait(700); if (t !== token) return;
+      metrics([[21.4, 1, ' MB', 'model size'], [107, 0, 'x', 'faster than real time'], [4.7, 1, 'x', 'faster than Piper']]);
+      await wait(600); if (t !== token) return;
+      const p = line('<div class="play"><button type="button" data-src="assets/audio/de-support-f.mp3" aria-pressed="false">▶ female voice</button><button type="button" data-src="assets/audio/de-support-m.mp3" aria-pressed="false">▶ male voice</button></div>');
+      p.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const on = b.getAttribute('aria-pressed') === 'true';
+        if (audio) audio.pause(); p.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', 'false'));
+        if (on) return; audio = new Audio(b.dataset.src); audio.play(); b.setAttribute('aria-pressed', 'true');
+        audio.onended = () => b.setAttribute('aria-pressed', 'false');
+      });
+      status('ok', 'passed');
+    },
+    async harm(t) {
+      pname.textContent = 'german-harmful-content'; status('run', 'running');
+      line('eval harmful-content · DeFaktS · GAHD · GermEval', 'cmd');
+      line('<div class="p-title">Which approach really understands German harmful content?</div>');
+      for (const m of ['DistilBERT', 'XLM-RoBERTa', 'mBERT', 'multi-task BERT', 'mT5', 'Llama 3 (prompting)', 'GPT-4o-mini (prompting)']) {
+        await wait(170); if (t !== token) return; line(`<span class="ok">✓</span> ${m}`);
+      }
+      await wait(300); if (t !== token) return;
+      metrics([[91, 0, '%', 'best accuracy (fake news, toxicity)'], [7, 0, '', 'models compared'], [3, 0, '', 'German datasets']]);
+      await wait(800); if (t !== token) return;
+      line('<span class="wn">! SHAP:</span> <span class="mu">shortcut learning found behind some high scores</span>'); status('ok', 'done');
+    },
+    async cap(t) {
+      pname.textContent = 'image-captioning'; status('run', 'running');
+      line('run image-captioning · VGG16 + LSTM', 'cmd');
+      line('<div class="p-title">From pixels to a sentence</div>');
+      await wait(250); if (t !== token) return;
+      line('<div class="pipe"><span>image</span><em>→</em><span>VGG16 features</span><em>→</em><span>LSTM decoder</span><em>→</em><span>caption</span></div>');
+      await wait(500); if (t !== token) return;
+      const c = line('<div class="caption"><span class="mu">illustration · </span><span id="capt"></span></div>');
+      const s = 'a dog runs across the grass', el = c.querySelector('#capt');
+      for (let i = 1; i <= s.length; i++) { if (t !== token) return; el.textContent = s.slice(0, i); await wait(35); }
+      await wait(300); if (t !== token) return;
+      line('<span class="mu">The paper compares this CNN-RNN setup with Transformer captioning models.</span>');
+      status('ok', 'done');
+    }
+  };
+  function run(p) {
+    if (p === current) return; current = p; const t = ++token;
+    if (audio) { audio.pause(); audio = null; }
+    body.innerHTML = ''; document.querySelectorAll('.card').forEach(c => c.classList.toggle('on', c.dataset.p === p));
+    RUNS[p](t);
+  }
+  const cards = [...document.querySelectorAll('.card')];
+  const touch = matchMedia('(hover: none)').matches;
+  if (touch) {
+    $('hint').textContent = 'Scroll and watch the eval run';
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) run(e.target.dataset.p); }), { rootMargin: '-45% 0px -45% 0px' });
+    cards.forEach(c => so.observe(c));
+  } else {
+    cards.forEach(c => { c.addEventListener('mouseenter', () => run(c.dataset.p)); c.addEventListener('focus', () => run(c.dataset.p)); });
+  }
+  run('idle');
+})();
+
+// copy email
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('mail').textContent); $('copy').textContent = 'Copied ✓'; }
+  catch { $('copy').textContent = 'Press Ctrl+C'; }
+  setTimeout(() => $('copy').textContent = 'Copy', 1800);
+};
+
+// ask-the-model console (same backend as before)
 (() => {
   const API = 'https://resume-agent-inky.vercel.app/api/chat';
-  const $ = id => document.getElementById(id);
   const log = $('log'), input = $('ask-in'), go = $('ask-go');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const history = [];
   let busy = false;
 
-  // typewriter placeholder
-  const ideas = ['What did Farhan do at Focus AI?', 'Which vector databases has Farhan used?', 'Tell me about ARGUS',
-    'How fast is the German TTS model?', 'What is Farhan studying?'];
+  const ideas = ['How does Farhan test AI agents?', 'What did Farhan do at Focus AI?', 'Tell me about ARGUS',
+    'How fast is the German TTS model?', 'Which evaluation tools has Farhan used?'];
   let k = 0, c = 0, del = false;
   (function type() {
     if (document.activeElement === input || input.value) { input.placeholder = 'Ask anything about my work…'; return setTimeout(type, 600); }
@@ -558,15 +538,12 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     setTimeout(type, del ? 25 : 55);
   })();
 
-  // which parts of the page an answer draws on
   const SOURCES = [
     ['Focus AI', 'Focus AI'], ['Xplain Data', 'Xplain'], ['Computan', 'Computan'], ['ARGUS', 'ARGUS'],
-    ['TTS', 'Tiny-Kundenservice'], ['RAG benchmark', 'RAG Evaluation'], ['Knowledge Brain', 'Enterprise Knowledge'],
-    ['MediRAG', 'MediRAG'], ['German harmful content', 'German Harmful'], ['Image captioning', 'Image Captioning'],
+    ['TTS', 'Tiny-Kundenservice'], ['German harmful content', 'German Harmful'], ['Image captioning', 'Image Captioning'],
     ['Fake news paper', 'Fake News Detection'], ['M.Sc. Trier', 'Natural Language Processing'], ['B.Sc. Gujrat', 'Software Engineering']];
   const KEYS = { 'Focus AI': /focus ai/i, 'Xplain': /xplain/i, 'Computan': /computan/i, 'ARGUS': /argus/i,
-    'Tiny-Kundenservice': /tts|text-to-speech|kundenservice/i, 'RAG Evaluation': /recall@3|benchmarking platform|rag evaluation/i,
-    'Enterprise Knowledge': /knowledge brain/i, 'MediRAG': /medirag/i, 'German Harmful': /harmful content|hate speech|toxicity/i,
+    'Tiny-Kundenservice': /tts|text-to-speech|kundenservice/i, 'German Harmful': /harmful content|hate speech|toxicity/i,
     'Image Captioning': /captioning/i, 'Fake News Detection': /propaganda|fake.news detection: current/i,
     'Natural Language Processing': /trier|m\.sc/i, 'Software Engineering': /gujrat|b\.sc/i };
   function findEl(title) {
@@ -586,7 +563,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     });
     box.after(row);
   }
-
   const clean = t => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*[\*\-]\s+/gm, '• ');
   function typeOut(el, text, done) {
     if (reduce) { el.textContent = text; return done(); }
@@ -596,7 +572,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       if (i < text.length) setTimeout(tick, 12); else { el.classList.remove('caret'); done(); } })();
   }
   function setBusy(b) { busy = b; go.disabled = b; $('status').classList.toggle('busy', b); $('status-t').textContent = b ? 'thinking' : 'ready'; }
-
   async function ask(q) {
     q = q.trim(); if (busy || !q) return;
     log.querySelector('.empty')?.remove();
@@ -618,46 +593,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
   $('ask-form').onsubmit = e => { e.preventDefault(); ask(input.value); };
   document.querySelectorAll('#sugg button').forEach(b => b.onclick = () => ask(b.textContent));
-})();
-
-// featured TTS card: live waveform from the voice samples
-(() => {
-  const cv = document.getElementById('tkwave'); if (!cv) return;
-  const ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const state = document.getElementById('tkstate'), btns = [...document.querySelectorAll('.tk-play button')];
-  const audio = new Audio(); audio.preload = 'none';
-  let ac, an, data, playing = null, t = 0, vis = false;
-  function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-  size(); addEventListener('resize', size);
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
-  function draw() {
-    const w = cv.clientWidth, h = cv.clientHeight, n = Math.floor(w / 6), mid = h / 2;
-    ctx.clearRect(0, 0, w, h);
-    const g = ctx.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#3df2c4'); g.addColorStop(1, '#ff4fd8');
-    ctx.fillStyle = g;
-    if (an && playing) an.getByteFrequencyData(data);
-    for (let i = 0; i < n; i++) {
-      let v;
-      if (an && playing) { v = data[Math.floor(i / n * data.length * .7)] / 255; }
-      else { v = .08 + .1 * (Math.sin(i * .35 + t) * .5 + .5) * (Math.sin(i * .09 - t * .6) * .5 + .5); }
-      const bh = Math.max(2, v * (h - 8));
-      ctx.globalAlpha = .35 + v * .65;
-      ctx.fillRect(i * 6, mid - bh / 2, 3, bh);
-    }
-    ctx.globalAlpha = 1;
-  }
-  (function loop() { if (vis || playing) { t += .03; draw(); } if (!still || playing) requestAnimationFrame(loop); else draw(); })();
-  function reset() { btns.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.querySelector('i').textContent = '▶'; }); playing = null; state.textContent = 'press play'; }
-  btns.forEach(b => b.addEventListener('click', () => {
-    if (playing === b) { audio.pause(); reset(); return; }
-    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 256;
-      data = new Uint8Array(an.frequencyBinCount); ac.createMediaElementSource(audio).connect(an); an.connect(ac.destination); }
-    ac.resume(); reset(); audio.src = b.dataset.src; audio.play();
-    playing = b; b.setAttribute('aria-pressed', 'true'); b.querySelector('i').textContent = '❚❚';
-    state.textContent = 'playing · generated on CPU';
-    if (still) (function l2() { if (playing) { draw(); requestAnimationFrame(l2); } })();
-  }));
-  audio.addEventListener('ended', reset);
 })();
 </script>
 </body>
