@@ -207,8 +207,24 @@
   #tk-go:disabled { opacity: .5; }
   .tk-log { margin-top: 12px; line-height: 1.9; }
   .tk-side .mail { margin-top: 14px; }
+  .tk-how p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
   .tk-side .mail a { font-size: clamp(20px, 2.6vw, 28px); }
   @media (max-width: 900px) { .tk-grid { grid-template-columns: 1fr; } .tk-field { grid-template-columns: 70px 1fr; } }
+
+
+  .tk-ai { margin-top: 14px; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; }
+  .tk-ai-h { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: 11.5px; margin-bottom: 8px; }
+  #tk-ai-st.live { color: var(--pass); }
+  .ib { display: grid; grid-template-columns: 120px 1fr 44px; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin: 5px 0; }
+  .ib .tr { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .ib .fl { height: 100%; width: 0; background: var(--dim); border-radius: 3px; transition: width .35s cubic-bezier(.2,.8,.2,1); }
+  .ib.top { color: var(--text); } .ib.top .fl { background: var(--pass); }
+  .ib span:last-child { text-align: right; }
+  .tk-ents { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 24px; }
+  .ent { font-size: 11.5px; border-radius: 6px; padding: 3px 8px; border: 1px solid var(--line); color: var(--text); animation: pop .25s; }
+  .ent b { font-weight: 700; margin-right: 6px; font-size: 10px; letter-spacing: .08em; }
+  .ent.ROLE b { color: var(--pass); } .ent.ORG b { color: var(--accent); } .ent.LOC b { color: var(--warn); } .ent.LINK b { color: var(--fail); }
+  @keyframes pop { from { transform: scale(.85); opacity: 0 } }
 
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
   .reveal.in { opacity: 1; transform: none; }
@@ -373,6 +389,11 @@
         <label class="tk-field"><span class="tk-k">from</span><input id="tk-name" placeholder="Your name" maxlength="80" autocomplete="name"></label>
         <label class="tk-field"><span class="tk-k">company</span><input id="tk-co" placeholder="Optional" maxlength="80" autocomplete="organization"></label>
         <label class="tk-field tk-msg"><span class="tk-k">details</span><textarea id="tk-text" rows="4" maxlength="1500" placeholder="Role, team and a link to the job, if you have one"></textarea></label>
+        <div class="tk-ai" aria-live="polite">
+          <div class="tk-ai-h"><span>live triage · in-browser NLP</span><span id="tk-ai-st">waiting for input</span></div>
+          <div id="tk-bars"></div>
+          <div class="tk-ents" id="tk-ents"></div>
+        </div>
         <div class="tk-foot"><span class="tk-meta">priority <b id="tk-prio">high</b> · assignee <b>Farhan</b></span><button type="submit" id="tk-go">Submit ticket ⏎</button></div>
         <div class="tk-log" id="tk-log" aria-live="polite"></div>
       </form>
@@ -384,6 +405,9 @@
           <a href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="https://www.kaggle.com/farhanaliarshad" target="_blank" rel="noopener">Kaggle ↗</a>
         </div>
+        <div class="tk-how"><div class="label" style="margin:34px 0 12px"><span>How the triage works</span></div>
+          <p>As you type, a small intent classifier scores your message and turns the scores into probabilities with a softmax. Named entity extraction picks out roles, companies, locations and links.</p>
+          <p>It all runs in your browser. Nothing is sent anywhere until you send the email yourself.</p></div>
       </div>
     </div>
   </div>
@@ -587,13 +611,67 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     $('tk-state').textContent = '● open'; $('tk-state').classList.add('open');
     add('<span class="ok">✓</span> status: open · opening your email app…');
     const subject = `[${type}] ${id} from ${name}${co ? ', ' + co : ''}`;
-    const body = `${text}\n\n${name}${co ? '\n' + co : ''}\n\n(${id}, sent from farhanaliarshad1.github.io)`;
+    const body = `${text}\n\n${name}${co ? '\n' + co : ''}\n\n${window.tkExtra ? window.tkExtra() : ''}(${id}, sent from farhanaliarshad1.github.io)`;
     await wait(500);
     location.href = `mailto:farhanali.arshad217@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     await wait(1200);
     add('<span class="mu">No email app opened? Copy the address on the right and paste your message.</span>');
     go.disabled = false;
   };
+})();
+
+// contact: live NLP triage (intent classification + entity extraction, all in the browser)
+(() => {
+  const text = $('tk-text'), co = $('tk-co'), bars = $('tk-bars'), ents = $('tk-ents'), st = $('tk-ai-st');
+  const types = [...document.querySelectorAll('.tk-types button')];
+  const LABELS = [['Job opportunity', 'job opportunity'], ['Collaboration', 'collaboration'], ['Question', 'question'], ['Bug on this site', 'bug report']];
+  const LEX = {
+    'Job opportunity': /\b(job|role|position|hiring|hire|vacanc\w*|apply|application|interview|recruit\w*|salary|offer|stelle|werkstudent|working student|intern(ship)?|full[- ]time|part[- ]time|candidate|engineer|team|opportunit\w*|contract)\b/gi,
+    'Collaboration': /\b(collaborat\w*|project|build(ing)?|partner\w*|startup|open[- ]source|contribut\w*|research|paper|together|idea|hackathon|co-?found\w*|side project)\b/gi,
+    'Question': /(\?|\b(how|what|why|which|when|can you|could you|question|wonder\w*|advice|curious|explain)\b)/gi,
+    'Bug on this site': /\b(bug|broken|error|not working|doesn'?t work|crash\w*|glitch|typo|layout|mobile|browser|issue|fix|overlap\w*|slow)\b/gi
+  };
+  const ROLE = /\b((senior|junior|lead|staff|principal)\s+)?(ai|ml|machine learning|llm|nlp|qa|test|data|software|backend|evaluation|research|automation)\s+(engineer|scientist|developer|intern|lead|specialist)\b|\bworking student\b|\bwerkstudent\w*\b|\binternship\b/gi;
+  const LOC = /\b(berlin|munich|münchen|hamburg|frankfurt|cologne|köln|stuttgart|düsseldorf|leipzig|trier|luxembourg|amsterdam|london|zurich|zürich|vienna|wien|paris|remote|hybrid|on[- ]site)\b/gi;
+  const ORG = /\b([A-Z][\w&.\-]*(?:\s+[A-Z][\w&.\-]*){0,3})\s+(GmbH|AG|SE|Ltd|Inc|LLC|KG)\b/g;
+  const LINK = /https?:\/\/[^\s)]+/gi;
+  let manual = false, found = {};
+  types.forEach(b => b.addEventListener('click', e => { if (e.isTrusted) { manual = true; run(); } }));
+
+  bars.innerHTML = LABELS.map(([k, l]) => `<div class="ib" data-k="${k}"><span>${l}</span><div class="tr"><div class="fl"></div></div><span>–</span></div>`).join('');
+  const uniq = a => [...new Map(a.map(x => [x.toLowerCase(), x])).values()];
+  const cap = w => w.replace(/\b\w/g, c => c.toUpperCase());
+
+  function run() {
+    const t = text.value, has = t.trim().length > 0;
+    // intent: keyword evidence -> softmax probabilities
+    const score = LABELS.map(([k]) => (t.match(LEX[k]) || []).length);
+    const z = score.map(v => Math.exp(v * 1.1)), sum = z.reduce((a, b) => a + b, 0), p = z.map(v => v / sum);
+    const best = p.indexOf(Math.max(...p)), sure = has && score[best] > 0;
+    [...bars.children].forEach((el, i) => {
+      el.classList.toggle('top', sure && i === best);
+      el.querySelector('.fl').style.width = (has ? p[i] * 100 : 0) + '%';
+      el.lastElementChild.textContent = has ? p[i].toFixed(2) : '–';
+    });
+    if (!has) { st.textContent = 'waiting for input'; st.classList.remove('live'); }
+    else if (manual) { st.textContent = 'type set by you'; st.classList.add('live'); }
+    else if (sure) {
+      st.textContent = `predicted: ${LABELS[best][1]}`; st.classList.add('live');
+      const b = types.find(x => x.dataset.t === LABELS[best][0]); if (b && b.getAttribute('aria-checked') !== 'true') b.onclick();
+    } else { st.textContent = 'not sure yet, keep typing'; st.classList.remove('live'); }
+    // entities
+    const orgs = [...t.matchAll(ORG)].map(m => m[0]); if (co.value.trim()) orgs.unshift(co.value.trim());
+    found = { ROLE: uniq((t.match(ROLE) || []).map(cap)), ORG: uniq(orgs), LOC: uniq((t.match(LOC) || []).map(cap)), LINK: uniq(t.match(LINK) || []) };
+    const html = Object.entries(found).flatMap(([k, v]) => v.map(x => `<span class="ent ${k}"><b>${k}</b>${x.replace(/[<>&"]/g, '')}</span>`)).join('');
+    if (ents.innerHTML !== html) ents.innerHTML = html || (has ? '<span class="mu" style="font-size:11.5px">no entities found yet</span>' : '');
+  }
+  window.tkExtra = () => {
+    const parts = Object.entries(found).filter(([, v]) => v.length).map(([k, v]) => `${k.toLowerCase()}: ${v.join(', ')}`);
+    return parts.length ? `Detected by the site's triage: ${parts.join(' | ')}\n` : '';
+  };
+  let tm; const later = () => { clearTimeout(tm); tm = setTimeout(run, 120); };
+  text.addEventListener('input', later); co.addEventListener('input', later);
+  run();
 })();
 
 // copy email
