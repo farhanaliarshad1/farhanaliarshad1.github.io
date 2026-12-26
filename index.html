@@ -387,6 +387,8 @@
             <button type="button" role="radio" aria-checked="false" data-t="Bug on this site" data-p="critical">Found a bug here</button>
           </div></div>
         <label class="tk-field"><span class="tk-k">from</span><input id="tk-name" placeholder="Your name" maxlength="80" autocomplete="name"></label>
+        <label class="tk-field"><span class="tk-k">reply to</span><input id="tk-email" type="email" placeholder="your@email.com" maxlength="120" autocomplete="email"></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <label class="tk-field"><span class="tk-k">company</span><input id="tk-co" placeholder="Optional" maxlength="80" autocomplete="organization"></label>
         <label class="tk-field tk-msg"><span class="tk-k">details</span><textarea id="tk-text" rows="4" maxlength="1500" placeholder="Role, team and a link to the job, if you have one"></textarea></label>
         <div class="tk-ai" aria-live="polite">
@@ -398,7 +400,7 @@
         <div class="tk-log" id="tk-log" aria-live="polite"></div>
       </form>
       <div class="tk-side reveal">
-        <p class="mu">Your ticket opens in your email app, already filled in. Prefer to write directly?</p>
+        <p class="mu">Your ticket goes straight to my inbox, and I reply to the email you enter. Prefer to write directly?</p>
         <div class="mail"><a href="mailto:farhanali.arshad217@gmail.com" id="mail">farhanali.arshad217@gmail.com</a><button id="copy" type="button">Copy</button></div>
         <div class="social">
           <a href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub ↗</a>
@@ -407,7 +409,7 @@
         </div>
         <div class="tk-how"><div class="label" style="margin:34px 0 12px"><span>How the triage works</span></div>
           <p>As you type, a small intent classifier scores your message and turns the scores into probabilities with a softmax. Named entity extraction picks out roles, companies, locations and links.</p>
-          <p>It all runs in your browser. Nothing is sent anywhere until you send the email yourself.</p></div>
+          <p>The triage runs in your browser. Your message is only sent when you press Submit.</p></div>
       </div>
     </div>
   </div>
@@ -599,24 +601,39 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   form.onsubmit = async e => {
     e.preventDefault();
-    const name = $('tk-name').value.trim(), co = $('tk-co').value.trim(), text = $('tk-text').value.trim();
+    if (form.querySelector('[name="_honey"]').value) return;            // bots fill hidden fields
+    const name = $('tk-name').value.trim(), mail = $('tk-email').value.trim(), co = $('tk-co').value.trim(), text = $('tk-text').value.trim();
+    const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
     $('tk-name').closest('.tk-field').classList.toggle('err', !name);
+    $('tk-email').closest('.tk-field').classList.toggle('err', !mailOk);
     $('tk-text').closest('.tk-field').classList.toggle('err', !text);
     log.innerHTML = '';
-    if (!name || !text) { add('<span class="bad">✗ validation failed</span> <span class="mu">· name and details are required</span>'); return; }
+    if (!name || !mailOk || !text) { add('<span class="bad">✗ validation failed</span> <span class="mu">· name, a valid reply email and details are required</span>'); return; }
     go.disabled = true;
-    add(`<span class="ok">✓</span> ${id} created`); await wait(350);
-    add(`<span class="ok">✓</span> type: ${esc(type)} · priority: <span class="wn">${prio}</span>`); await wait(350);
-    add('<span class="ok">✓</span> assigned to Farhan'); await wait(350);
-    $('tk-state').textContent = '● open'; $('tk-state').classList.add('open');
-    add('<span class="ok">✓</span> status: open · opening your email app…');
+    add(`<span class="ok">✓</span> ${id} created`); await wait(300);
+    add(`<span class="ok">✓</span> type: ${esc(type)} · priority: <span class="wn">${prio}</span>`); await wait(300);
+    add('<span class="ok">✓</span> assigned to Farhan'); await wait(300);
+    const sending = document.createElement('div'); sending.className = 'line in'; sending.innerHTML = '<span class="wn">…</span> delivering to Farhan\'s inbox'; log.appendChild(sending);
     const subject = `[${type}] ${id} from ${name}${co ? ', ' + co : ''}`;
-    const body = `${text}\n\n${name}${co ? '\n' + co : ''}\n\n${window.tkExtra ? window.tkExtra() : ''}(${id}, sent from farhanaliarshad1.github.io)`;
-    await wait(500);
-    location.href = `mailto:farhanali.arshad217@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    await wait(1200);
-    add('<span class="mu">No email app opened? Copy the address on the right and paste your message.</span>');
-    go.disabled = false;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/farhanali.arshad217@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ticket: id, type, priority: prio,
+          name, email: mail, company: co || '-', message: text, triage: window.tkExtra ? window.tkExtra().trim() || '-' : '-' })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'delivery failed');
+      sending.innerHTML = '<span class="ok">✓</span> delivered to Farhan\'s inbox';
+      $('tk-state').textContent = '● open'; $('tk-state').classList.add('open');
+      add(`<span class="ok">✓</span> status: open · Farhan will reply to <b>${esc(mail)}</b>`);
+      form.querySelectorAll('input:not([type=hidden]), textarea').forEach(el => el.value = '');
+      go.textContent = 'Sent ✓';
+    } catch (err) {
+      sending.innerHTML = '<span class="bad">✗</span> could not deliver right now';
+      const body = `${text}\n\n${name}\n${mail}${co ? '\n' + co : ''}\n\n(${id})`;
+      add(`<span class="mu">Please </span><a class="ok" href="mailto:farhanali.arshad217@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">send it with your email app instead</a>`);
+      go.disabled = false;
+    }
   };
 })();
 
