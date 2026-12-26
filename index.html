@@ -55,6 +55,8 @@
   .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
   .push { font: 12px var(--mono); color: var(--dim); margin-top: 30px; }
   .push a { color: var(--muted); }
+  .push .pk { display: inline-block; min-width: 14px; font-weight: 700; margin-right: 4px; }
+  .push .cur { color: var(--pass); animation: blink .8s infinite; margin-left: 1px; }
   .push .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--pass);
     margin-right: 8px; box-shadow: 0 0 10px var(--pass); animation: blink 2s infinite; }
   @keyframes blink { 50% { opacity: .35 } }
@@ -257,9 +259,8 @@
     <div class="cta">
       <a class="btn primary" href="#work">See my work</a>
       <a class="btn" href="#ask">Ask my resume</a>
-      <a class="btn" href="mailto:farhanali.arshad217@gmail.com">Email me</a>
     </div>
-    <div class="push" id="push"><span class="dot"></span>Last public push: checking GitHub…</div>
+    <div class="push" id="push"><span class="dot"></span><span class="pk">eval</span> <span id="push-t"></span><span class="cur">▍</span></div>
   </div>
 </header>
 
@@ -449,13 +450,36 @@ $('yr').textContent = new Date().getFullYear();
   setTimeout(step, 500);
 })();
 
-// last public push, straight from the GitHub API
-fetch('https://api.github.com/users/farhanaliarshad1/repos?sort=pushed&per_page=10')
-  .then(r => r.json()).then(rs => {
-    const r = rs.filter(x => !x.fork && x.name !== 'farhanaliarshad1')[0]; if (!r) throw 0;
-    const d = new Date(r.pushed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    $('push').innerHTML = `<span class="dot"></span>Last public push: <a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a>, ${d}`;
-  }).catch(() => { $('push').innerHTML = '<span class="dot"></span>Building and testing on <a href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub</a>'; });
+// live eval ticker: random checks from my real projects, typed out one by one
+(() => {
+  const el = $('push-t'), tag = document.querySelector('.push .pk');
+  const CHECKS = [
+    ['pass', 'argus · 2,240 attack scenarios · 100% recall'],
+    ['pass', 'tiny-kundenservice · 2.2% WER vs. 3.8% for Piper'],
+    ['pass', 'tts latency · 39 ms median on a laptop CPU'],
+    ['pass', 'harmful-content · 91% accuracy across 7 models'],
+    ['warn', 'shap · shortcut learning exposed in high scores'],
+    ['pass', 'agent run · right tool, right action, grounded answer'],
+    ['fail', 'agent run · wrong tool picked, caught before release'],
+    ['pass', 'rag · answer cites the right source'],
+    ['warn', 'llm answer · confident but unsupported, flagged'],
+    ['pass', 'regression suite · green after the prompt change']
+  ];
+  const ICON = { pass: '✓', warn: '!', fail: '✗' }, COL = { pass: 'var(--pass)', warn: 'var(--warn)', fail: 'var(--fail)' };
+  let last = -1;
+  const pick = () => { let i; do { i = Math.random() * CHECKS.length | 0; } while (i === last); last = i; return CHECKS[i]; };
+  if (reduce) { const [k, t] = pick(); tag.textContent = ICON[k]; tag.style.color = COL[k]; el.textContent = t; return; }
+  (async function loop() {
+    for (;;) {
+      const [k, t] = pick();
+      tag.textContent = '…'; tag.style.color = 'var(--dim)';
+      for (let i = 1; i <= t.length; i++) { el.textContent = t.slice(0, i); await new Promise(r => setTimeout(r, 28)); }
+      tag.textContent = ICON[k]; tag.style.color = COL[k];
+      await new Promise(r => setTimeout(r, 2200));
+      for (let i = t.length; i >= 0; i -= 3) { el.textContent = t.slice(0, i); await new Promise(r => setTimeout(r, 12)); }
+    }
+  })();
+})();
 
 // scroll reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
