@@ -792,6 +792,7 @@ $('copy').onclick = async () => {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history }) });
       const d = await r.json();
       text = d.answer || d.error || 'Something went wrong.';
+      if (d.error === 'Origin not allowed') text = 'On this domain the agent is not switched on yet. You can ask it here: https://farhanaliarshad1.github.io/#ask';
       if (d.answer) history.push({ role: 'user', text: q }, { role: 'model', text: d.answer });
       if (d.model) { $('st-model').textContent = d.model.replace(/^gemini-/, '').replace(/-latest$/, ''); $('st-model').title = d.model; }
       $('st-ms').textContent = (d.ms ?? Math.round(performance.now() - t0)) + ' ms';
