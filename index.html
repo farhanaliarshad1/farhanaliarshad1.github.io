@@ -154,32 +154,6 @@
   .paper span { font-size: 13px; color: var(--dim); }
   .paper a { font: 12px var(--mono); color: var(--accent); text-decoration: none; white-space: nowrap; padding-top: 3px; }
 
-  /* ask */
-  .console { border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); overflow: hidden; }
-  .c-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--dim); }
-  .c-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
-  .c-top .status { margin-left: auto; display: flex; align-items: center; gap: 7px; }
-  .c-top .status b { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); }
-  .c-top .status.busy b { background: var(--warn); animation: blink .5s infinite; }
-  .c-stats { display: flex; gap: 22px; padding: 10px 16px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--dim); }
-  .c-stats span span { color: var(--muted); }
-  #log { height: 300px; overflow-y: auto; padding: 18px; font: 13.5px/1.7 var(--mono); }
-  #log .empty { color: var(--dim); }
-  #log .q { color: var(--text); margin-top: 14px; } #log .q::before { content: "› "; color: var(--pass); }
-  #log .a { color: var(--muted); white-space: pre-wrap; margin-top: 6px; }
-  #log .a.wait { color: var(--dim); }
-  .a.caret::after { content: "▍"; color: var(--pass); animation: blink .8s infinite; }
-  .srcs { font: 12px var(--mono); color: var(--dim); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .srcs button { font: 11px var(--mono); background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
-  .prompt { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 12px 16px; font: 14px var(--mono); }
-  .prompt > span { color: var(--pass); }
-  .prompt input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--text); font: 14px var(--mono); }
-  .prompt button { font: 12px var(--mono); background: var(--text); color: var(--bg); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-  .prompt button:disabled { opacity: .5; }
-  #sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  #sugg button { font: 12.5px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 6px 13px; cursor: pointer; }
-  #sugg button:hover { color: var(--text); border-color: var(--muted); }
-
   /* contact */
   .mail { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .mail a { font: 600 clamp(24px, 4vw, 40px) var(--sans); text-decoration: none; letter-spacing: -.02em; }
@@ -246,7 +220,7 @@
 
 <nav>
   <div class="wrap">
-    <div class="links"><a href="#work">Work</a><a href="#evals">Evals</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#ask">Ask</a><a href="#contact">Contact</a></div>
+    <div class="links"><a href="#work">Work</a><a href="#evals">Evals</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <button id="theme" type="button">Light mode</button>
   </div>
 </nav>
@@ -258,7 +232,6 @@
     <p class="lead"><strong>AI Engineer focused on evaluation.</strong> I build AI agents and RAG systems, then try to break them with test cases, adversarial scenarios and clear metrics, so they work before real users depend on them.</p>
     <div class="cta">
       <a class="btn primary" href="#work">See my work</a>
-      <a class="btn" href="#ask">Ask my resume</a>
     </div>
     <div class="push" id="push"><span class="dot"></span><span class="pk">eval</span> <span id="push-t"></span><span class="cur">▍</span></div>
   </div>
@@ -353,24 +326,6 @@
     <div class="paper reveal"><div><h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3><span>2025 · University of Trier</span></div><a href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
     <div class="paper reveal"><div><h3>Image Captioning: Transforming Objects into Words</h3><span>2024 · Seminar paper, University of Trier</span></div><a href="https://github.com/farhanaliarshad1/image-captioning-cnn-to-transformers/blob/main/paper/Image_Captioning_Transforming_Objects_into_Words.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
     <div class="paper reveal"><div><h3>Fake News Detection: Current Trends and Innovative Methodologies</h3><span>2024 · Seminar paper, University of Trier</span></div><a href="https://github.com/farhanaliarshad1/fake-news-detection-trends-methodologies/blob/main/paper/Fake_News_Detection_Current_Trends_and_Innovative_Methodologies.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
-  </div>
-</section>
-
-<section id="ask">
-  <div class="wrap">
-    <div class="label"><span>Ask my resume</span><span class="hint">A small agent grounded only on my CV</span></div>
-    <div class="console reveal">
-      <div class="c-top"><i></i><i></i><i></i><span>farhan-agent · grounded on CV</span><span class="status" id="status"><b></b><span id="status-t">ready</span></span></div>
-      <div class="c-stats"><span>model <span id="st-model">flash</span></span><span>latency <span id="st-ms">–</span></span><span>context <span>CV only</span></span></div>
-      <div id="log"><div class="empty">Ask about experience, projects, skills or education. It says so when it doesn't know.</div></div>
-      <form class="prompt" id="ask-form"><span>›</span><input id="ask-in" maxlength="500" autocomplete="off" aria-label="Ask a question about Farhan"><button id="ask-go">Run ⏎</button></form>
-    </div>
-    <div id="sugg">
-      <button type="button">How does Farhan evaluate AI agents?</button>
-      <button type="button">Tell me about ARGUS</button>
-      <button type="button">Where has Farhan worked?</button>
-      <button type="button">Is Farhan a fit for an LLM evaluation role?</button>
-    </div>
   </div>
 </section>
 
@@ -727,82 +682,6 @@ $('copy').onclick = async () => {
   catch { $('copy').textContent = 'Press Ctrl+C'; }
   setTimeout(() => $('copy').textContent = 'Copy', 1800);
 };
-
-// ask-the-model console (same backend as before)
-(() => {
-  const API = 'https://resume-agent-inky.vercel.app/api/chat';
-  const log = $('log'), input = $('ask-in'), go = $('ask-go');
-  const history = [];
-  let busy = false;
-
-  const ideas = ['How does Farhan test AI agents?', 'What did Farhan do at Focus AI?', 'Tell me about ARGUS',
-    'How fast is the German TTS model?', 'Which evaluation tools has Farhan used?'];
-  let k = 0, c = 0, del = false;
-  (function type() {
-    if (document.activeElement === input || input.value) { input.placeholder = 'Ask anything about my work…'; return setTimeout(type, 600); }
-    const s = ideas[k]; c += del ? -1 : 1; input.placeholder = s.slice(0, c);
-    if (!del && c === s.length) { del = true; return setTimeout(type, 1600); }
-    if (del && c === 0) { del = false; k = (k + 1) % ideas.length; }
-    setTimeout(type, del ? 25 : 55);
-  })();
-
-  const SOURCES = [
-    ['Focus AI', 'Focus AI'], ['Xplain Data', 'Xplain'], ['Computan', 'Computan'], ['ARGUS', 'ARGUS'],
-    ['TTS', 'Tiny-Kundenservice'], ['German harmful content', 'German Harmful'], ['Image captioning', 'Image Captioning'],
-    ['Fake news paper', 'Fake News Detection'], ['M.Sc. Trier', 'Natural Language Processing'], ['B.Sc. Gujrat', 'Software Engineering']];
-  const KEYS = { 'Focus AI': /focus ai/i, 'Xplain': /xplain/i, 'Computan': /computan/i, 'ARGUS': /argus/i,
-    'Tiny-Kundenservice': /tts|text-to-speech|kundenservice/i, 'German Harmful': /harmful content|hate speech|toxicity/i,
-    'Image Captioning': /captioning/i, 'Fake News Detection': /propaganda|fake.news detection: current/i,
-    'Natural Language Processing': /trier|m\.sc/i, 'Software Engineering': /gujrat|b\.sc/i };
-  function findEl(title) {
-    return [...document.querySelectorAll('.card h3, .job h3, .job .org, .paper h3')]
-      .find(h => h.textContent.includes(title))?.closest('.card, .job, .paper');
-  }
-  function sources(text, box) {
-    const hit = SOURCES.filter(([, t]) => KEYS[t].test(text)).slice(0, 5);
-    if (!hit.length) return;
-    const row = document.createElement('div'); row.className = 'srcs'; row.textContent = '↳ sources';
-    hit.forEach(([label, t]) => {
-      const b = document.createElement('button'); b.textContent = label;
-      b.onclick = () => { const el = findEl(t); if (!el) return;
-        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
-      row.appendChild(b);
-    });
-    box.after(row);
-  }
-  const clean = t => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*[\*\-]\s+/gm, '• ');
-  function typeOut(el, text, done) {
-    if (reduce) { el.textContent = text; return done(); }
-    let i = 0; const step = Math.max(2, Math.ceil(text.length / 140));
-    el.classList.add('caret');
-    (function tick() { i += step; el.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight;
-      if (i < text.length) setTimeout(tick, 12); else { el.classList.remove('caret'); done(); } })();
-  }
-  function setBusy(b) { busy = b; go.disabled = b; $('status').classList.toggle('busy', b); $('status-t').textContent = b ? 'thinking' : 'ready'; }
-  async function ask(q) {
-    q = q.trim(); if (busy || !q) return;
-    log.querySelector('.empty')?.remove();
-    const qe = document.createElement('div'); qe.className = 'q'; qe.textContent = q; log.appendChild(qe);
-    const a = document.createElement('div'); a.className = 'a wait'; a.textContent = 'retrieving context · generating…'; log.appendChild(a);
-    log.scrollTop = log.scrollHeight; input.value = ''; setBusy(true);
-    const t0 = performance.now();
-    let text;
-    try {
-      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history }) });
-      const d = await r.json();
-      text = d.answer || d.error || 'Something went wrong.';
-      if (d.error === 'Origin not allowed') text = 'On this domain the agent is not switched on yet. You can ask it here: https://farhanaliarshad1.github.io/#ask';
-      if (d.answer) history.push({ role: 'user', text: q }, { role: 'model', text: d.answer });
-      if (d.model) { $('st-model').textContent = d.model.replace(/^gemini-/, '').replace(/-latest$/, ''); $('st-model').title = d.model; }
-      $('st-ms').textContent = (d.ms ?? Math.round(performance.now() - t0)) + ' ms';
-    } catch { text = 'The agent is offline right now. You can email farhanali.arshad217@gmail.com.'; }
-    a.className = 'a';
-    typeOut(a, clean(text), () => { sources(text, a); setBusy(false); log.scrollTop = log.scrollHeight; });
-  }
-  $('ask-form').onsubmit = e => { e.preventDefault(); ask(input.value); };
-  document.querySelectorAll('#sugg button').forEach(b => b.onclick = () => ask(b.textContent));
-})();
 </script>
 </body>
 </html>
