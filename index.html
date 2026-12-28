@@ -43,10 +43,13 @@
   .hero { min-height: 78vh; display: flex; align-items: center; padding: 90px 0 60px; }
   .hero h1 { font: 600 clamp(34px, 7.4vw, 92px)/1.05 var(--mono); letter-spacing: -.03em; min-height: 1.05em; }
   .hero h1 .ch { display: inline-block; }
+  .hero h1 .wd { white-space: nowrap; }
   .hero h1 .bug { color: var(--fail); }
-  .runlog { font: 13px var(--mono); color: var(--dim); margin-top: 18px; min-height: 20px; }
-  .runlog b { color: var(--pass); font-weight: 500; }
-  .lead { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin-top: 26px; }
+  .role { font: 600 clamp(19px, 2.5vw, 28px)/1.3 var(--sans); color: var(--text); letter-spacing: -.01em; margin-top: 18px; max-width: 760px; }
+  .lead2 { margin-top: 14px; }
+  .focus { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .focus span { font: 12px var(--mono); color: var(--text); border: 1px solid var(--line); background: var(--bg2); border-radius: 99px; padding: 6px 12px; }
+  .lead { font-size: clamp(17px, 1.9vw, 20px); color: var(--muted); max-width: 680px; margin-top: 22px; }
   .lead strong { color: var(--text); font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
   .btn { font: 500 14px var(--sans); padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line);
@@ -240,10 +243,15 @@
 <header class="hero" id="top">
   <div class="wrap">
     <h1 id="name" aria-label="Farhan Ali Arshad">Farhan Ali Arshad</h1>
-    <div class="runlog" id="runlog" aria-hidden="true"></div>
-    <p class="lead"><strong>AI Engineer focused on evaluation.</strong> I build AI agents and RAG systems, then try to break them with test cases, adversarial scenarios and clear metrics, so they work before real users depend on them.</p>
+    <p class="role">AI Engineer focused on Agent Evaluation and LLM Reliability</p>
+    <p class="lead">I build and evaluate AI agents and RAG systems, focusing on agent behaviour, evaluation methodology and system reliability.</p>
+    <p class="lead lead2">My work combines Python engineering, systematic testing, quantitative evaluation and observability to identify failure modes and improve AI systems.</p>
+    <div class="focus"><span>Agent Evaluation</span><span>LLM Evaluation</span><span>RAG Systems</span><span>Python</span></div>
     <div class="cta">
-      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn primary" href="#work">View Projects</a>
+      <a class="btn" data-umami-event="link-github-profile" href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" data-umami-event="link-linkedin" href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" data-umami-event="click-email" href="mailto:farhanali.arshad217@gmail.com?subject=Hello%20Farhan">Email</a>
     </div>
     <div class="push" id="push"><span class="dot"></span><span class="pk">eval</span> <span id="push-t"></span><span class="cur">▍</span></div>
   </div>
@@ -416,20 +424,19 @@ $('yr').textContent = new Date().getFullYear();
   b.onclick = () => { const l = !root.classList.contains('light'); track('theme-toggle', { mode: l ? 'light' : 'dark' }); localStorage.setItem('theme', l ? 'light' : 'dark'); set(l); };
 })();
 
-// hero: the name starts "buggy" and gets fixed letter by letter
+// hero: the name resolves letter by letter
 (() => {
-  const el = $('name'), log = $('runlog'), text = el.textContent, glyphs = '#%&$@!?*<>/\\=+';
-  if (reduce) { log.innerHTML = '<b>✓</b> all checks passed'; return; }
-  el.innerHTML = [...text].map(c => c === ' ' ? ' ' : `<span class="ch bug">${glyphs[Math.random() * glyphs.length | 0]}</span>`).join('');
+  const el = $('name'), text = el.textContent, glyphs = '#%&$@!?*<>/\\=+';
+  if (reduce) return;
+  el.innerHTML = text.split(' ').map(w => '<span class="wd">' + [...w].map(() => `<span class="ch bug">${glyphs[Math.random() * glyphs.length | 0]}</span>`).join('') + '</span>').join(' ');
   const spans = [...el.querySelectorAll('.ch')], letters = [...text].filter(c => c !== ' ');
   const order = spans.map((_, i) => i).sort(() => Math.random() - .5);
   let fixed = 0;
   const scramble = setInterval(() => spans.forEach(s => { if (s.classList.contains('bug')) s.textContent = glyphs[Math.random() * glyphs.length | 0]; }), 70);
   const step = () => {
     const i = order[fixed]; spans[i].textContent = letters[i]; spans[i].classList.remove('bug'); fixed++;
-    log.textContent = `running checks · ${spans.length - fixed} bugs left`;
     if (fixed < spans.length) setTimeout(step, 55);
-    else { clearInterval(scramble); log.innerHTML = `<b>✓</b> ${spans.length}/${spans.length} checks passed · 0 bugs reached the user`; }
+    else clearInterval(scramble);
   };
   setTimeout(step, 500);
 })();
