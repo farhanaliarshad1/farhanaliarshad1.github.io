@@ -181,8 +181,12 @@
   .mc-cur { color: var(--pass); animation: mcp 1s steps(1) infinite; }
   .about h3 { font: 600 22px/1.35 var(--sans); margin-bottom: 16px; }
   .about p { color: var(--muted); margin-bottom: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .chips span { font: 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; }
+  .stack { margin: 22px 0 0; }
+  .stack div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .stack div:last-child { border-bottom: 1px solid var(--line); }
+  .stack dt { font: 12px var(--mono); color: var(--dim); padding-top: 2px; letter-spacing: .02em; }
+  .stack dd { margin: 0; font-size: 14.5px; color: var(--text); }
+  @media (max-width: 560px) { .stack div { grid-template-columns: 1fr; gap: 2px; } }
 
   /* papers */
   .paper { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -373,9 +377,16 @@ ToolCalled(tool_name="calculator")
       </div>
       <div class="reveal">
         <h3>I've always liked finding the bug before the user does.</h3>
-        <p>I started my career in software QA, writing Cypress and Playwright tests for enterprise web applications and chasing production bugs down to their root cause. The best part was never the bug itself. It was helping a team ship something that simply works for the people who use it.</p>
-        <p>Today I bring the same mindset to AI. Agents fail in new ways: they pick the wrong tool, retrieve the wrong document or give a confident answer that is wrong. So I build AI agents and RAG systems, and then I try to break them, so teams can ship AI their users can rely on.</p>
-        <div class="chips"><span>LangGraph</span><span>LangChain</span><span>MCP</span><span>RAGAS</span><span>Langfuse</span><span>OpenAI / Gemini APIs</span><span>PyTorch</span><span>Hugging Face</span><span>FastAPI</span><span>Docker</span><span>Playwright</span><span>Cypress</span></div>
+        <p>My foundation is software QA: test design, regression suites and root cause analysis. Today I apply that discipline to AI agents and RAG systems, where failures look different: a wrong tool call, a missed document, a confident answer that is wrong.</p>
+        <dl class="stack">
+          <div><dt>Agent engineering</dt><dd>LangGraph, LangChain, MCP</dd></div>
+          <div><dt>LLM evaluation</dt><dd>RAGAS, custom evaluators, Langfuse</dd></div>
+          <div><dt>Retrieval</dt><dd>BM25, dense retrieval, RRF, reranking</dd></div>
+          <div><dt>Backend</dt><dd>Python, FastAPI</dd></div>
+          <div><dt>Models</dt><dd>Hugging Face, PyTorch, Gemini APIs</dd></div>
+          <div><dt>Testing and automation</dt><dd>Pytest, Playwright, Cypress</dd></div>
+          <div><dt>Infrastructure</dt><dd>Docker, Redis, CI/CD</dd></div>
+        </dl>
       </div>
     </div>
   </div>
