@@ -146,11 +146,15 @@
   @media (max-width: 900px) { .oss { grid-template-columns: 1fr; } }
 
   /* how I evaluate */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--bg2); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--bg2); display: flex; flex-direction: column; }
   .step .n { font: 12px var(--mono); color: var(--pass); }
   .step h4 { font: 600 16px var(--sans); margin: 10px 0 6px; }
   .step p { font-size: 14px; color: var(--muted); }
+  .step .ev { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); margin-top: 16px; font-size: 13px; color: var(--text); }
+  .step .ev a { display: inline-block; font: 600 11.5px var(--mono); color: var(--pass); text-decoration: none; margin-bottom: 6px; letter-spacing: .02em; }
+  .step .ev a:hover { text-decoration: underline; }
+  .step .ev span { display: block; color: var(--text); opacity: .85; }
 
   /* experience */
   .job { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -318,12 +322,20 @@
 
 <section id="evals">
   <div class="wrap">
-    <div class="label"><span>How I evaluate</span><span class="hint">Same habits as software QA, applied to AI</span></div>
+    <div class="label"><span>How I evaluate</span><span class="hint">Each stage, linked to the project where I applied it</span></div>
     <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h4>Fix the test set</h4><p>Defined test cases and held-out data that never change between runs, so results can be compared.</p></div>
-      <div class="step reveal"><div class="n">02</div><h4>Beat a baseline</h4><p>Every number is measured against something: Piper for speech, a baseline retriever for RAG.</p></div>
-      <div class="step reveal"><div class="n">03</div><h4>Break it on purpose</h4><p>Adversarial scenarios and hard cases, because agents fail in ways normal inputs never show.</p></div>
-      <div class="step reveal"><div class="n">04</div><h4>Run it again</h4><p>Regression checks before each release, with logs that show where a run went wrong.</p></div>
+      <div class="step reveal"><div class="n">01</div><h4>Dataset design</h4><p>Golden datasets and held out test cases that stay fixed between runs, so every result can be compared.</p>
+        <div class="ev"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Tiny-Kundenservice ↗</a><span>100 held out customer service sentences plus 100 hard cases (emails, URLs, order numbers), with overlap to the training data measured for each sentence.</span></div></div>
+      <div class="step reveal"><div class="n">02</div><h4>Baseline evaluation</h4><p>A measurable reference before any claim of improvement.</p>
+        <div class="ev"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Tiny-Kundenservice ↗</a><span>Benchmarked against Piper on the same 200 sentences: 2.2% vs. 3.8% word error rate, 39 vs. 209 ms median latency.</span></div></div>
+      <div class="step reveal"><div class="n">03</div><h4>Failure analysis</h4><p>Finding incorrect tool calls, wrong verdicts and shortcut learning, then tracing each one to its cause.</p>
+        <div class="ev"><a href="https://github.com/strands-agents/evals/issues/767" target="_blank" rel="noopener">Strands Evals #767 ↗</a><span>Found a tool evaluator that marked correctly called tools as not called, and traced it to a type mismatch. In German harmful content, SHAP exposed a topic shortcut.</span></div></div>
+      <div class="step reveal"><div class="n">04</div><h4>Quantitative evaluation</h4><p>Success rate, precision, recall and error rates, reported with the full picture instead of one number.</p>
+        <div class="ev"><a href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">ARGUS ↗</a><span>2,240 benchmark scenarios: 100% recall, 90% precision, F1 94.7%, with the full confusion matrix: 1,440 attacks blocked, 0 missed, 640 safe actions allowed, 160 wrongly blocked.</span></div></div>
+      <div class="step reveal"><div class="n">05</div><h4>Regression testing</h4><p>Comparing versions on the same test set to detect degradation before it ships.</p>
+        <div class="ev"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Tiny-Kundenservice ↗</a><span>7 model configurations scored on the same 200 sentences, so every change is measured against the previous version.</span></div></div>
+      <div class="step reveal"><div class="n">06</div><h4>Observability</h4><p>Connecting evaluation outcomes to traces and execution details.</p>
+        <div class="ev"><a href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">ARGUS ↗</a><span>Every verdict carries the rule and reason behind it and is written to an audit log, so all 160 false positives trace back to two task actions.</span></div></div>
     </div>
   </div>
 </section>
