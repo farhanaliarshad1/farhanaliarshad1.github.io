@@ -46,7 +46,6 @@
   .hero h1 .wd { white-space: nowrap; }
   .hero h1 .bug { color: var(--fail); }
   .role { font: 600 clamp(19px, 2.5vw, 28px)/1.3 var(--sans); color: var(--text); letter-spacing: -.01em; margin-top: 18px; max-width: 760px; }
-  .lead2 { margin-top: 14px; }
   .focus { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .focus span { font: 12px var(--mono); color: var(--text); border: 1px solid var(--line); background: var(--bg2); border-radius: 99px; padding: 6px 12px; }
   .lead { font-size: clamp(17px, 1.9vw, 20px); color: var(--muted); max-width: 680px; margin-top: 22px; }
@@ -56,12 +55,6 @@
     text-decoration: none; background: var(--bg2); transition: transform .15s, border-color .2s; }
   .btn:hover { transform: translateY(-2px); border-color: var(--muted); }
   .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .push { font: 12px var(--mono); color: var(--dim); margin-top: 30px; }
-  .push a { color: var(--muted); }
-  .push .pk { display: inline-block; min-width: 14px; font-weight: 700; margin-right: 4px; }
-  .push .cur { color: var(--pass); animation: blink .8s infinite; margin-left: 1px; }
-  .push .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--pass);
-    margin-right: 8px; box-shadow: 0 0 10px var(--pass); animation: blink 2s infinite; }
   @keyframes blink { 50% { opacity: .35 } }
 
   /* section labels */
@@ -244,8 +237,7 @@
   <div class="wrap">
     <h1 id="name" aria-label="Farhan Ali Arshad">Farhan Ali Arshad</h1>
     <p class="role">AI Engineer focused on Agent Evaluation and LLM Reliability</p>
-    <p class="lead">I build and evaluate AI agents and RAG systems, focusing on agent behaviour, evaluation methodology and system reliability.</p>
-    <p class="lead lead2">My work combines Python engineering, systematic testing, quantitative evaluation and observability to identify failure modes and improve AI systems.</p>
+    <p class="lead">I build and evaluate AI agents and RAG systems, using systematic testing, quantitative metrics and observability to find failure modes before users do.</p>
     <div class="focus"><span>Agent Evaluation</span><span>LLM Evaluation</span><span>RAG Systems</span><span>Python</span></div>
     <div class="cta">
       <a class="btn primary" href="#work">View Projects</a>
@@ -253,7 +245,6 @@
       <a class="btn" data-umami-event="link-linkedin" href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" data-umami-event="click-email" href="mailto:farhanali.arshad217@gmail.com?subject=Hello%20Farhan">Email</a>
     </div>
-    <div class="push" id="push"><span class="dot"></span><span class="pk">eval</span> <span id="push-t"></span><span class="cur">▍</span></div>
   </div>
 </header>
 
@@ -439,37 +430,6 @@ $('yr').textContent = new Date().getFullYear();
     else clearInterval(scramble);
   };
   setTimeout(step, 500);
-})();
-
-// live eval ticker: random checks from my real projects, typed out one by one
-(() => {
-  const el = $('push-t'), tag = document.querySelector('.push .pk');
-  const CHECKS = [
-    ['pass', 'argus · 2,240 attack scenarios · 100% recall'],
-    ['pass', 'tiny-kundenservice · 2.2% WER vs. 3.8% for Piper'],
-    ['pass', 'tts latency · 39 ms median on a laptop CPU'],
-    ['pass', 'harmful-content · 91% accuracy across 7 models'],
-    ['warn', 'shap · shortcut learning exposed in high scores'],
-    ['pass', 'agent run · right tool, right action, grounded answer'],
-    ['fail', 'agent run · wrong tool picked, caught before release'],
-    ['pass', 'rag · answer cites the right source'],
-    ['warn', 'llm answer · confident but unsupported, flagged'],
-    ['pass', 'regression suite · green after the prompt change']
-  ];
-  const ICON = { pass: '✓', warn: '!', fail: '✗' }, COL = { pass: 'var(--pass)', warn: 'var(--warn)', fail: 'var(--fail)' };
-  let last = -1;
-  const pick = () => { let i; do { i = Math.random() * CHECKS.length | 0; } while (i === last); last = i; return CHECKS[i]; };
-  if (reduce) { const [k, t] = pick(); tag.textContent = ICON[k]; tag.style.color = COL[k]; el.textContent = t; return; }
-  (async function loop() {
-    for (;;) {
-      const [k, t] = pick();
-      tag.textContent = '…'; tag.style.color = 'var(--dim)';
-      for (let i = 1; i <= t.length; i++) { el.textContent = t.slice(0, i); await new Promise(r => setTimeout(r, 28)); }
-      tag.textContent = ICON[k]; tag.style.color = COL[k];
-      await new Promise(r => setTimeout(r, 2200));
-      for (let i = t.length; i >= 0; i -= 3) { el.textContent = t.slice(0, i); await new Promise(r => setTimeout(r, 12)); }
-    }
-  })();
 })();
 
 // scroll reveal
