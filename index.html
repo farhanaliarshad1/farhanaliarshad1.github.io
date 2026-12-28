@@ -159,10 +159,21 @@
   .job p b { color: var(--text); font-weight: 600; }
 
   /* about */
-  .about { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; }
-  .ticket { border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); padding: 18px; font: 12.5px/1.9 var(--mono); }
-  .ticket .hd { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 10px; }
-  .ticket .k { color: var(--dim); }
+  .about { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
+  .mc { border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); padding: 18px; font: 12.5px/1.6 var(--mono); }
+  .mc-hd { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .mc-ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--text); color: var(--bg); font-size: 15px; }
+  .mc-hd b { display: block; color: var(--text); font-weight: 600; font-size: 13px; } .mc-hd span { color: var(--dim); font-size: 11.5px; }
+  .mc-live { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--pass) !important; }
+  .mc-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); animation: mcp 1.8s infinite; }
+  @keyframes mcp { 50% { opacity: .3 } }
+  .mc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+  .mc-tags span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+  .mc-dl div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .mc-dl dt { color: var(--dim); } .mc-dl dd { color: var(--text); margin: 0; font-family: var(--sans); font-size: 13.5px; }
+  .mc-io { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--bg); color: var(--text); font-size: 12px; line-height: 1.9; min-height: 74px; }
+  .mc-io .k { color: var(--dim); }
+  .mc-cur { color: var(--pass); animation: mcp 1s steps(1) infinite; }
   .about h3 { font: 600 22px/1.35 var(--sans); margin-bottom: 16px; }
   .about p { color: var(--muted); margin-bottom: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -332,13 +343,17 @@
   <div class="wrap">
     <div class="label"><span>About</span></div>
     <div class="about">
-      <div class="ticket reveal">
-        <div class="hd"><span>BUG-0001</span><span class="ok">● fixed</span></div>
-        <div><span class="k">reporter </span> Farhan</div>
-        <div><span class="k">found    </span> before release</div>
-        <div><span class="k">users hit</span> 0 times</div>
-        <div><span class="k">status   </span> <span class="ok">closed</span></div>
-        <div class="mu" style="margin-top:8px">My favourite kind of ticket.</div>
+      <div class="mc reveal" aria-label="Model card">
+        <div class="mc-hd"><span class="mc-ic">◆</span><div><b>farhan-ali-arshad</b><span>model card</span></div><span class="mc-live"><i></i>online</span></div>
+        <div class="mc-tags"><span>agent-eval</span><span>rag-eval</span><span>agentic-ai</span><span>nlp</span></div>
+        <dl class="mc-dl">
+          <div><dt>task</dt><dd>build AI agents, then break them</dd></div>
+          <div><dt>pretrained on</dt><dd>enterprise web apps, root cause analysis</dd></div>
+          <div><dt>fine tuned on</dt><dd>M.Sc. NLP, University of Trier</dd></div>
+          <div><dt>objective</dt><dd>AI that users can rely on</dd></div>
+          <div><dt>context</dt><dd>Trier, Germany</dd></div>
+        </dl>
+        <div class="mc-io"><span class="k">&gt; input</span> an agent that looks fine in the demo<br><span class="k">&lt; output</span> <span class="mc-type" id="mc-out"></span><span class="mc-cur">▍</span></div>
       </div>
       <div class="reveal">
         <h3>I've always liked finding the bug before the user does.</h3>
@@ -576,6 +591,22 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     cards.forEach(c => { c.addEventListener('mouseenter', () => run(c.dataset.p)); c.addEventListener('focus', () => run(c.dataset.p)); });
   }
   run('idle');
+})();
+
+// about: model card output types out
+(() => {
+  const el = $('mc-out'), outs = ['found where it breaks, fixed before release', 'wrong tool calls caught and traced', 'answers checked against their sources'];
+  if (!el) return;
+  if (reduce) { el.textContent = outs[0]; return; }
+  let i = 0, j = 0, del = false;
+  (function tick() {
+    const w = outs[i];
+    el.textContent = w.slice(0, j);
+    if (!del && j < w.length) { j++; setTimeout(tick, 38); }
+    else if (!del) { del = true; setTimeout(tick, 2200); }
+    else if (j > 0) { j--; setTimeout(tick, 14); }
+    else { del = false; i = (i + 1) % outs.length; setTimeout(tick, 300); }
+  })();
 })();
 
 // open source: live status of the fix PR from the GitHub API
