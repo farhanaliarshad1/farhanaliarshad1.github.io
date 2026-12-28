@@ -111,6 +111,7 @@
   .line.in { opacity: 1; transform: none; }
   .ok { color: var(--pass); } .bad { color: var(--fail); } .wn { color: var(--warn); } .mu { color: var(--muted); }
   .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .metrics + .line { margin-top: 12px; }
   .m { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   .m b { display: block; font: 700 22px var(--mono); color: var(--text); }
   .m span { font-size: 11px; color: var(--dim); }
@@ -191,18 +192,6 @@
   /* papers */
   .paper { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .paper:first-of-type { border-top: 1px solid var(--line); }
-  .rp { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 26px; }
-  .rp-hd { display: flex; justify-content: space-between; gap: 20px; }
-  .rp-hd h3 { font: 600 17px var(--sans); } .rp-hd span { font-size: 13px; color: var(--dim); }
-  .rp-links { display: flex; gap: 14px; white-space: nowrap; padding-top: 3px; }
-  .rp-links a { font: 12px var(--mono); color: var(--accent); text-decoration: none; }
-  .rp-dl { margin: 16px 0 0; }
-  .rp-dl div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); }
-  .rp-dl dt { font: 12px var(--mono); color: var(--dim); padding-top: 2px; } .rp-dl dd { margin: 0; font-size: 14px; color: var(--muted); }
-  .rp-fix { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
-  .rp-fix b { font-weight: 600; color: var(--text); }
-  .rp-fix ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); } .rp-fix li { margin: 4px 0; }
-  @media (max-width: 560px) { .rp-hd { flex-direction: column; gap: 8px; } .rp-dl div { grid-template-columns: 1fr; gap: 2px; } }
   .paper h3 { font: 600 16px var(--sans); }
   .paper span { font-size: 13px; color: var(--dim); }
   .paper a { font: 12px var(--mono); color: var(--accent); text-decoration: none; white-space: nowrap; padding-top: 3px; }
@@ -289,6 +278,11 @@
           <h3>Tiny-Kundenservice DE <span class="yr">2026</span></h3>
           <p>A 21.4 MB German text-to-speech model for customer service that runs on a laptop CPU, benchmarked against Piper.</p>
           <div class="meta"><a data-umami-event="open-code" data-umami-event-target="tiny-kundenservice-tts" href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Code ↗</a><a data-umami-event="open-demo" data-umami-event-target="tiny-kundenservice-de.vercel.app" href="https://tiny-kundenservice-de.vercel.app/" target="_blank" rel="noopener">Demo ↗</a><span class="tag">TTS · PyTorch · ONNX · Whisper eval</span></div>
+        </article>
+        <article class="card reveal" data-p="harm" tabindex="0">
+          <h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity <span class="yr">2025</span></h3>
+          <p>Single-task transformers vs. a multi-task BERT vs. T5 vs. LLM prompting on three German datasets, with SHAP to expose shortcut learning and a leakage-safe re-implementation.</p>
+          <div class="meta"><a data-umami-event="open-code" data-umami-event-target="german-harmful-content-detection" href="https://github.com/farhanaliarshad1/german-harmful-content-detection" target="_blank" rel="noopener">Code ↗</a><a data-umami-event="open-paper" data-umami-event-target="review_paper.pdf" href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a><span class="tag">transformers · LLMs · SHAP</span></div>
         </article>
       </div>
 
@@ -395,24 +389,7 @@ ToolCalled(tool_name="calculator")
 <section id="research">
   <div class="wrap">
     <div class="label"><span>Research</span></div>
-    <article class="rp reveal">
-      <div class="rp-hd"><div><h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3><span>2025 · University of Trier · TWON Metrics research project</span></div>
-        <div class="rp-links"><a data-umami-event="open-paper" data-umami-event-target="review_paper.pdf" href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a><a data-umami-event="open-code" data-umami-event-target="german-harmful-content-detection" href="https://github.com/farhanaliarshad1/german-harmful-content-detection" target="_blank" rel="noopener">Code ↗</a></div></div>
-      <dl class="rp-dl">
-        <div><dt>Question</dt><dd>Do separate models per harm beat one unified model, and how do encoders, text-to-text models and prompted LLMs compare?</dd></div>
-        <div><dt>Compared</dt><dd>Single-task encoders, a multi-task BERT, T5 and zero/few-shot LLMs on three German datasets.</dd></div>
-        <div><dt>Method</dt><dd>Accuracy and F1 per task on held out test sets, SHAP attributions, and hand written adversarial probes.</dd></div>
-        <div><dt>Findings</dt><dd>No single winner. Specialists led on fake news, the unified model on toxicity, few-shot GPT-4o-mini on hate speech. SHAP showed topic shortcuts.</dd></div>
-        <div><dt>Limitations</dt><dd>Single runs without significance tests, unequal training data, and some early figures that need re-running with the leakage-safe pipeline.</dd></div>
-      </dl>
-      <div class="rp-fix"><b>Evaluation problems I found in the original experiments, and fixed</b>
-        <ul>
-          <li>Oversampling before the train/test split leaked duplicate posts into the test set. Now: split first, balance only the training data.</li>
-          <li>The test set was used for checkpoint selection. Now: a separate validation split, test set evaluated once.</li>
-          <li>Aggressive text cleaning removed signals like capitalisation and emojis. Now: light cleaning that keeps them.</li>
-          <li>Unparseable LLM answers were silently counted as class 0. Now: invalid answers are counted and reported separately.</li>
-        </ul></div>
-    </article>
+    <div class="paper reveal"><div><h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3><span>2025 · University of Trier</span></div><a data-umami-event="open-paper" data-umami-event-target="review_paper.pdf" href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
     <div class="paper reveal"><div><h3>Image Captioning: Transforming Objects into Words</h3><span>2024 · Seminar paper, University of Trier</span></div><a data-umami-event="open-paper" data-umami-event-target="Image_Captioning_Transforming_Objects_into_Words.pdf" href="https://github.com/farhanaliarshad1/image-captioning-cnn-to-transformers/blob/main/paper/Image_Captioning_Transforming_Objects_into_Words.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
     <div class="paper reveal"><div><h3>Fake News Detection: Current Trends and Innovative Methodologies</h3><span>2024 · Seminar paper, University of Trier</span></div><a data-umami-event="open-paper" data-umami-event-target="Fake_News_Detection_Current_Trends_and_Innovative_Methodolog" href="https://github.com/farhanaliarshad1/fake-news-detection-trends-methodologies/blob/main/paper/Fake_News_Detection_Current_Trends_and_Innovative_Methodologies.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
   </div>
@@ -491,7 +468,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   function count(el, to, dec = 0, suf = '') {
     if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
     const t0 = performance.now();
-    (function f(now) { const k = Math.min(1, (now - t0) / 900), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+    (function f() { const k = Math.max(0, Math.min(1, (performance.now() - t0) / 900)), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); })();
   }
   function metrics(list) {
     const g = document.createElement('div'); g.className = 'metrics line'; body.appendChild(g);
@@ -529,6 +506,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       line('<div class="cs-h">available</div>');
       line('<span class="ok">●</span> argus · 2,240 benchmark scenarios');
       line('<span class="ok">●</span> tiny-kundenservice · 200 test sentences, Whisper WER');
+      line('<span class="ok">●</span> harmful-content · 10 models on 3 German datasets');
     },
     async argus(t) {
       pname.textContent = 'argus-gateway'; status('run', 'running');
@@ -574,8 +552,25 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
         audio.onended = () => b.setAttribute('aria-pressed', 'false');
       });
       status('ok', 'done');
+    },
+    async harm(t) {
+      pname.textContent = 'german-harmful-content'; status('run', 'running');
+      line('eval harmful-content · DeFaktS · GAHD · GermEval', 'cmd');
+      line('<div class="p-title">Which approach really understands German harmful content?</div>');
+      for (const m of ['DistilBERT-German · single-task', 'XLM-RoBERTa · single-task', 'mBERT · single-task', 'multi-task BERT · unified, 3 heads', 'T5 · text-to-text',
+                       'Llama 3.1 8B · prompting', 'Llama 3.3 70B · prompting', 'Mistral 7B · prompting', 'Phi-4 · prompting', 'GPT-4o-mini · zero and few-shot']) {
+        await wait(140); if (t !== token) return; line(`<span class="ok">✓</span> ${m}`);
+      }
+      await wait(300); if (t !== token) return;
+      metrics([[91, 0, '%', 'toxicity · multi-task BERT'], [79, 0, '%', 'hate speech · few-shot GPT-4o-mini'], [10, 0, '', 'models · 3 datasets']]);
+      await wait(800); if (t !== token) return;
+      line('<span class="ok">✓</span> <span class="mu">no single winner: each harm favoured a different approach</span>');
+      line('<span class="ok">✓</span> <span class="mu">two examples per task lifted GPT-4o-mini by 19 to 33 points</span>');
+      await wait(300); if (t !== token) return;
+      line('<span class="wn">!</span> <span class="mu">SHAP: the toxicity model leans on the topic word „Querdenker“, a shortcut</span>');
+      line('<span class="wn">!</span> <span class="mu">fake news 91% was measured before the leakage fix, re-run pending</span>');
+      status('ok', 'done');
     }
-
   };
   function run(p) {
     if (p === current) return; current = p; const t = ++token;
