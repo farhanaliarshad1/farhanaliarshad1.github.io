@@ -146,16 +146,11 @@
   @media (max-width: 900px) { .oss { grid-template-columns: 1fr; } }
 
   /* how I evaluate */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--bg2); display: flex; flex-direction: column; }
-  .step .n { font: 12px var(--mono); color: var(--pass); }
-  .step h4 { font: 600 16px var(--sans); margin: 10px 0 6px; }
-  .step p { font-size: 14px; color: var(--muted); }
-  .step .ev { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); margin-top: 16px; font-size: 13px; color: var(--text); }
-  .step .ev a { display: inline-block; font: 600 11.5px var(--mono); color: var(--pass); text-decoration: none; margin-bottom: 6px; letter-spacing: .02em; }
-  .step .ev a:hover { text-decoration: underline; }
-  .step .ev span { display: block; color: var(--text); opacity: .85; }
-
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 0; margin: 0; }
+  .flow li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .flow .n { font: 12px var(--mono); color: var(--dim); }
+  .flow h4 { font: 600 16px var(--sans); margin: 6px 0 6px; }
+  .flow p { font-size: 14px; color: var(--muted); line-height: 1.55; }
   /* experience */
   .job { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .job:first-of-type { border-top: 1px solid var(--line); }
@@ -227,11 +222,11 @@
     .work, .about { grid-template-columns: 1fr; }
     .panel { position: relative; top: 0; margin: 4px 0 18px; }
     .card { cursor: pointer; }
-    .steps { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; }
     .job { grid-template-columns: 1fr; gap: 4px; }
     nav .links { display: none; }
   }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .metrics { gap: 8px; } .m { padding: 9px 10px; } .m b { font-size: 17px; } .m span { font-size: 10.5px; }
+  @media (max-width: 560px) { .flow { grid-template-columns: 1fr; gap: 18px; } .metrics { gap: 8px; } .m { padding: 9px 10px; } .m b { font-size: 17px; } .m span { font-size: 10.5px; }
     .p-body { padding: 16px; } .case .r { grid-template-columns: 1fr; gap: 0; padding: 3px 0; } .case .r > span:first-child { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .reveal, .line { opacity: 1; transform: none; } }
 </style>
@@ -322,21 +317,13 @@
 
 <section id="evals">
   <div class="wrap">
-    <div class="label"><span>How I evaluate</span><span class="hint">Each stage, linked to the project where I applied it</span></div>
-    <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h4>Dataset design</h4><p>Golden datasets and held out test cases that stay fixed between runs, so every result can be compared.</p>
-        <div class="ev"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Tiny-Kundenservice ↗</a><span>100 held out customer service sentences plus 100 hard cases (emails, URLs, order numbers), with overlap to the training data measured for each sentence.</span></div></div>
-      <div class="step reveal"><div class="n">02</div><h4>Baseline evaluation</h4><p>A measurable reference before any claim of improvement.</p>
-        <div class="ev"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Tiny-Kundenservice ↗</a><span>Benchmarked against Piper on the same 200 sentences: 2.2% vs. 3.8% word error rate, 39 vs. 209 ms median latency.</span></div></div>
-      <div class="step reveal"><div class="n">03</div><h4>Failure analysis</h4><p>Finding incorrect tool calls, wrong verdicts and shortcut learning, then tracing each one to its cause.</p>
-        <div class="ev"><a href="https://github.com/strands-agents/evals/issues/767" target="_blank" rel="noopener">Strands Evals #767 ↗</a><span>Found a tool evaluator that marked correctly called tools as not called, and traced it to a type mismatch. In German harmful content, SHAP exposed a topic shortcut.</span></div></div>
-      <div class="step reveal"><div class="n">04</div><h4>Quantitative evaluation</h4><p>Success rate, precision, recall and error rates, reported with the full picture instead of one number.</p>
-        <div class="ev"><a href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">ARGUS ↗</a><span>2,240 benchmark scenarios: 100% recall, 90% precision, F1 94.7%, with the full confusion matrix: 1,440 attacks blocked, 0 missed, 640 safe actions allowed, 160 wrongly blocked.</span></div></div>
-      <div class="step reveal"><div class="n">05</div><h4>Regression testing</h4><p>Comparing versions on the same test set to detect degradation before it ships.</p>
-        <div class="ev"><a href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">Tiny-Kundenservice ↗</a><span>7 model configurations scored on the same 200 sentences, so every change is measured against the previous version.</span></div></div>
-      <div class="step reveal"><div class="n">06</div><h4>Observability</h4><p>Connecting evaluation outcomes to traces and execution details.</p>
-        <div class="ev"><a href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">ARGUS ↗</a><span>Every verdict carries the rule and reason behind it and is written to an audit log, so all 160 false positives trace back to two task actions.</span></div></div>
-    </div>
+    <div class="label"><span>How I evaluate AI systems</span></div>
+    <ol class="flow">
+      <li class="reveal"><span class="n">01</span><h4>Define the task</h4><p>Establish expected behaviour, success criteria and evaluation datasets.</p></li>
+      <li class="reveal"><span class="n">02</span><h4>Test behaviour</h4><p>Evaluate outputs, tool selection, arguments and execution paths.</p></li>
+      <li class="reveal"><span class="n">03</span><h4>Analyse failures</h4><p>Identify incorrect decisions, unreliable responses and failure patterns.</p></li>
+      <li class="reveal"><span class="n">04</span><h4>Measure improvements</h4><p>Compare results, track regressions and verify changes across repeated runs.</p></li>
+    </ol>
   </div>
 </section>
 
