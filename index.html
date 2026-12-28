@@ -184,44 +184,23 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font: 12px var(--mono); color: var(--dim); }
 
 
-  /* contact ticket */
-  .tk-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; }
-  .tk-form { border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); padding: 20px; font: 13px var(--mono); }
-  .tk-head { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 12px; margin-bottom: 6px; color: var(--text); }
-  .tk-state { color: var(--dim); } .tk-state.open { color: var(--pass); }
-  .tk-field { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .tk-msg { align-items: start; }
-  .tk-k { color: var(--dim); }
-  .tk-field input, .tk-field textarea { width: 100%; background: transparent; border: 0; outline: 0; color: var(--text); font: 14px var(--sans); resize: vertical; }
-  .tk-field input::placeholder, .tk-field textarea::placeholder { color: var(--dim); }
-  .tk-field.err .tk-k { color: var(--fail); }
-  .tk-types { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tk-types button { font: 12px var(--mono); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; cursor: pointer; }
-  .tk-types button[aria-checked="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
-  .tk-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-  .tk-meta { color: var(--dim); } .tk-meta b { color: var(--text); font-weight: 500; }
-  #tk-go { font: 600 13px var(--mono); background: var(--pass); color: #05140d; border: 0; border-radius: 9px; padding: 10px 16px; cursor: pointer; }
-  #tk-go:disabled { opacity: .5; }
-  .tk-log { margin-top: 12px; line-height: 1.9; }
-  .tk-side .mail { margin-top: 14px; }
-  .tk-how p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-  .tk-side .mail a { font-size: clamp(20px, 2.6vw, 28px); }
-  @media (max-width: 900px) { .tk-grid { grid-template-columns: 1fr; } .tk-field { grid-template-columns: 70px 1fr; } }
-
-
-  .tk-ai { margin-top: 14px; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; }
-  .tk-ai-h { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-size: 11.5px; margin-bottom: 8px; }
-  #tk-ai-st.live { color: var(--pass); }
-  .ib { display: grid; grid-template-columns: 130px 1fr 44px; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin: 5px 0; }
-  .ib .tr { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
-  .ib .fl { height: 100%; width: 0; background: var(--dim); border-radius: 3px; transition: width .35s cubic-bezier(.2,.8,.2,1); }
-  .ib.top { color: var(--text); } .ib.top .fl { background: var(--pass); }
-  .ib span:last-child { text-align: right; }
-  .tk-ents { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 24px; }
-  .ent { font-size: 11.5px; border-radius: 6px; padding: 3px 8px; border: 1px solid var(--line); color: var(--text); animation: pop .25s; }
-  .ent b { font-weight: 700; margin-right: 6px; font-size: 10px; letter-spacing: .08em; }
-  .ent.ROLE b { color: var(--pass); } .ent.ORG b { color: var(--accent); } .ent.LOC b { color: var(--warn); } .ent.LINK b { color: var(--fail); }
-  @keyframes pop { from { transform: scale(.85); opacity: 0 } }
+  /* contact cards */
+  .cta-h { font: 600 clamp(34px, 6vw, 64px)/1.05 var(--sans); letter-spacing: -.03em; margin: 8px 0 14px; }
+  .cta-p { color: var(--muted); font-size: 17px; max-width: 560px; margin-bottom: 34px; }
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cc { position: relative; display: block; border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); padding: 26px 26px 24px; text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
+  .cc:hover, .cc:focus-visible { border-color: var(--text); transform: translateY(-2px); }
+  .cc .k { font: 12px var(--mono); color: var(--dim); letter-spacing: .06em; text-transform: uppercase; }
+  .cc .v { display: block; font: 600 clamp(18px, 2.2vw, 24px) var(--sans); margin: 10px 0 6px; word-break: break-all; }
+  .cc .s { color: var(--muted); font-size: 14px; }
+  .cc .ar { position: absolute; top: 22px; right: 24px; font-size: 20px; color: var(--dim); transition: color .2s, transform .2s; }
+  .cc:hover .ar { color: var(--text); transform: translate(2px, -2px); }
+  .cta-wrap { position: relative; }
+  .cta-wrap #copy { position: absolute; right: 22px; bottom: 22px; }
+  .cta-more { margin-top: 22px; font-size: 14px; color: var(--dim); }
+  .cta-more a { color: var(--muted); text-decoration: none; margin-left: 14px; } .cta-more a:hover { color: var(--text); }
+  @media (max-width: 760px) { .cta-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .cc { padding: 22px 20px; } .cc .v { font-size: 16px; } .cta-wrap #copy { right: 18px; bottom: 18px; } }
 
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
   .reveal.in { opacity: 1; transform: none; }
@@ -382,44 +361,27 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="label"><span>Contact</span><span class="hint">Hiring for AI or evaluation work? File a ticket.</span></div>
-    <div class="tk-grid">
-      <form class="tk-form reveal" id="tk-form" novalidate>
-        <div class="tk-head"><span id="tk-id">TICKET-0000</span><span class="tk-state" id="tk-state">● draft</span></div>
-        <div class="tk-field"><span class="tk-k">type</span>
-          <div class="tk-types" role="radiogroup" aria-label="Ticket type">
-            <button type="button" role="radio" aria-checked="true" data-t="AI Engineer role" data-p="high">AI Engineer role</button>
-            <button type="button" role="radio" aria-checked="false" data-t="Agent Evaluation" data-p="high">Agent Evaluation</button>
-            <button type="button" role="radio" aria-checked="false" data-t="LLM / RAG Evaluation" data-p="high">LLM / RAG Evaluation</button>
-            <button type="button" role="radio" aria-checked="false" data-t="QA &amp; Test Automation" data-p="medium">QA &amp; Test Automation</button>
-            <button type="button" role="radio" aria-checked="false" data-t="Collaboration" data-p="medium">Collaboration</button>
-          </div></div>
-        <label class="tk-field"><span class="tk-k">from</span><input id="tk-name" placeholder="Your name" maxlength="80" autocomplete="name"></label>
-        <label class="tk-field"><span class="tk-k">reply to</span><input id="tk-email" type="email" placeholder="your@email.com" maxlength="120" autocomplete="email"></label>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <label class="tk-field"><span class="tk-k">company</span><input id="tk-co" placeholder="Optional" maxlength="80" autocomplete="organization"></label>
-        <label class="tk-field tk-msg"><span class="tk-k">details</span><textarea id="tk-text" rows="4" maxlength="1500" placeholder="Role, team and a link to the job, if you have one"></textarea></label>
-        <div class="tk-ai" aria-live="polite">
-          <div class="tk-ai-h"><span>live triage · in-browser NLP</span><span id="tk-ai-st">waiting for input</span></div>
-          <div id="tk-bars"></div>
-          <div class="tk-ents" id="tk-ents"></div>
-        </div>
-        <div class="tk-foot"><span class="tk-meta">priority <b id="tk-prio">high</b> · assignee <b>Farhan</b></span><button type="submit" id="tk-go">Submit ticket ⏎</button></div>
-        <div class="tk-log" id="tk-log" aria-live="polite"></div>
-      </form>
-      <div class="tk-side reveal">
-        <p class="mu">Your ticket goes straight to my inbox, and I reply to the email you enter. Prefer to write directly?</p>
-        <div class="mail"><a data-umami-event="click-email" data-umami-event-target="mailto:farhanali.arshad217@gmail.com" href="mailto:farhanali.arshad217@gmail.com" id="mail">farhanali.arshad217@gmail.com</a><button id="copy" type="button" data-umami-event="copy-email">Copy</button></div>
-        <div class="social">
-          <a data-umami-event="link-github-profile" data-umami-event-target="farhanaliarshad1" href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub ↗</a>
-          <a data-umami-event="link-linkedin" data-umami-event-target="farhan-ali-arshad" href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a data-umami-event="link-kaggle" data-umami-event-target="farhanaliarshad" href="https://www.kaggle.com/farhanaliarshad" target="_blank" rel="noopener">Kaggle ↗</a>
-        </div>
-        <div class="tk-how"><div class="label" style="margin:34px 0 12px"><span>How the triage works</span></div>
-          <p>As you type, a small intent classifier scores your message and turns the scores into probabilities with a softmax. Named entity extraction picks out roles, companies, locations and links.</p>
-          <p>The triage runs in your browser. Your message is only sent when you press Submit.</p></div>
+    <div class="label"><span>Contact</span></div>
+    <h2 class="cta-h reveal">Let's work together.</h2>
+    <p class="cta-p reveal">Hiring for AI engineering, agent or LLM evaluation, or QA? Send me an email or message me on LinkedIn. I usually reply within a day or two.</p>
+    <div class="cta-grid reveal">
+      <div class="cta-wrap">
+        <a class="cc" id="mail-card" data-umami-event="click-email" href="mailto:farhanali.arshad217@gmail.com?subject=Hello%20Farhan">
+          <span class="k">Email</span><span class="ar">↗</span>
+          <span class="v" id="mail">farhanali.arshad217@gmail.com</span>
+          <span class="s">Opens your email app</span>
+        </a>
+        <button id="copy" type="button" data-umami-event="copy-email">Copy</button>
       </div>
+      <a class="cc" data-umami-event="link-linkedin" href="https://www.linkedin.com/in/farhan-ali-arshad" target="_blank" rel="noopener">
+        <span class="k">LinkedIn</span><span class="ar">↗</span>
+        <span class="v">in/farhan-ali-arshad</span>
+        <span class="s">Connect or send me a message</span>
+      </a>
     </div>
+    <p class="cta-more">Also on
+      <a data-umami-event="link-github-profile" href="https://github.com/farhanaliarshad1" target="_blank" rel="noopener">GitHub ↗</a>
+      <a data-umami-event="link-kaggle" href="https://www.kaggle.com/farhanaliarshad" target="_blank" rel="noopener">Kaggle ↗</a></p>
   </div>
 </section>
 
@@ -614,121 +576,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     cards.forEach(c => { c.addEventListener('mouseenter', () => run(c.dataset.p)); c.addEventListener('focus', () => run(c.dataset.p)); });
   }
   run('idle');
-})();
-
-// contact: file a ticket, then open it in the visitor's email app
-(() => {
-  const form = $('tk-form'), log = $('tk-log'), go = $('tk-go');
-  const id = 'TICKET-' + String(1000 + Math.floor(Math.random() * 9000));
-  $('tk-id').textContent = id;
-  let type = 'AI Engineer role', prio = 'high';
-  const types = [...document.querySelectorAll('.tk-types button')];
-  types.forEach(b => b.onclick = () => {
-    types.forEach(o => o.setAttribute('aria-checked', o === b ? 'true' : 'false'));
-    type = b.dataset.t; prio = b.dataset.p; $('tk-prio').textContent = prio;
-    $('tk-text').placeholder = { 'AI Engineer role': 'Role, team and a link to the job, if you have one',
-      'Agent Evaluation': 'Which agents do you need to test, and what should they get right?',
-      'LLM / RAG Evaluation': 'Your LLM or RAG system, and what you want to measure',
-      'QA & Test Automation': 'Your product and what needs testing or automating',
-      'Collaboration': 'What are you building?' }[type];
-  });
-  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-  const add = h => { const d = document.createElement('div'); d.className = 'line'; d.innerHTML = h; log.appendChild(d); requestAnimationFrame(() => d.classList.add('in')); };
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  form.onsubmit = async e => {
-    e.preventDefault();
-    if (form.querySelector('[name="_honey"]').value) return;            // bots fill hidden fields
-    const name = $('tk-name').value.trim(), mail = $('tk-email').value.trim(), co = $('tk-co').value.trim(), text = $('tk-text').value.trim();
-    const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
-    $('tk-name').closest('.tk-field').classList.toggle('err', !name);
-    $('tk-email').closest('.tk-field').classList.toggle('err', !mailOk);
-    $('tk-text').closest('.tk-field').classList.toggle('err', !text);
-    log.innerHTML = '';
-    if (!name || !mailOk || !text) { track('ticket-validation-error', { type }); add('<span class="bad">✗ validation failed</span> <span class="mu">· name, a valid reply email and details are required</span>'); return; }
-    go.disabled = true;
-    add(`<span class="ok">✓</span> ${id} created`); await wait(300);
-    add(`<span class="ok">✓</span> type: ${esc(type)} · priority: <span class="wn">${prio}</span>`); await wait(300);
-    add('<span class="ok">✓</span> assigned to Farhan'); await wait(300);
-    const sending = document.createElement('div'); sending.className = 'line in'; sending.innerHTML = '<span class="wn">…</span> delivering to Farhan\'s inbox'; log.appendChild(sending);
-    const subject = `[${type}] ${id} from ${name}${co ? ', ' + co : ''}`;
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/farhanali.arshad217@gmail.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ticket: id, type, priority: prio,
-          name, email: mail, company: co || '-', message: text, triage: window.tkExtra ? window.tkExtra().trim() || '-' : '-' })
-      });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'delivery failed');
-      sending.innerHTML = '<span class="ok">✓</span> delivered to Farhan\'s inbox';
-      track('ticket-submitted', { type, priority: prio });
-      $('tk-state').textContent = '● open'; $('tk-state').classList.add('open');
-      add(`<span class="ok">✓</span> status: open · Farhan will reply to <b>${esc(mail)}</b>`);
-      form.querySelectorAll('input:not([type=hidden]), textarea').forEach(el => el.value = '');
-      go.textContent = 'Sent ✓';
-    } catch (err) {
-      sending.innerHTML = '<span class="bad">✗</span> could not deliver right now';
-      track('ticket-failed', { type });
-      const body = `${text}\n\n${name}\n${mail}${co ? '\n' + co : ''}\n\n(${id})`;
-      add(`<span class="mu">Please </span><a data-umami-event="ticket-fallback-email" class="ok" href="mailto:farhanali.arshad217@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">send it with your email app instead</a>`);
-      go.disabled = false;
-    }
-  };
-})();
-
-// contact: live NLP triage (intent classification + entity extraction, all in the browser)
-(() => {
-  const text = $('tk-text'), co = $('tk-co'), bars = $('tk-bars'), ents = $('tk-ents'), st = $('tk-ai-st');
-  const types = [...document.querySelectorAll('.tk-types button')];
-  const LABELS = [['AI Engineer role', 'AI engineer role'], ['Agent Evaluation', 'agent evaluation'], ['LLM / RAG Evaluation', 'LLM / RAG eval'],
-    ['QA & Test Automation', 'QA & automation'], ['Collaboration', 'collaboration']];
-  const LEX = {
-    'AI Engineer role': /\b(job|role|position|hiring|hire|vacanc\w*|apply|application|interview|recruit\w*|salary|offer|stelle|werkstudent|working student|intern(ship)?|full[- ]time|part[- ]time|candidate|ai engineer|ml engineer|opportunit\w*|contract|join)\b/gi,
-    'Agent Evaluation': /\b(agents?|agentic|tool[- ]?(call\w*|use)|trajector\w*|guardrails?|langgraph|autonomous|multi[- ]agent|red[- ]team\w*|adversarial|actions?)\b/gi,
-    'LLM / RAG Evaluation': /\b(llms?|rag|retrieval|ragas|hallucinat\w*|faithfulness|benchmark\w*|evals?|evaluat\w*|metrics?|grounding|langfuse|judge|prompts?|recall|precision)\b/gi,
-    'QA & Test Automation': /\b(qa|tests?|testing|playwright|cypress|regression|ci\/?cd|automat\w*|quality|selenium|api testing|bugs?)\b/gi,
-    'Collaboration': /\b(collaborat\w*|project|partner\w*|startup|open[- ]source|contribut\w*|research|paper|together|hackathon|co-?found\w*|idea)\b/gi
-  };
-  const ROLE = /\b((senior|junior|lead|staff|principal)\s+)?(ai|ml|machine learning|llm|nlp|qa|test|data|software|backend|evaluation|research|automation)\s+(engineer|scientist|developer|intern|lead|specialist)\b|\bworking student\b|\bwerkstudent\w*\b|\binternship\b/gi;
-  const LOC = /\b(berlin|munich|münchen|hamburg|frankfurt|cologne|köln|stuttgart|düsseldorf|leipzig|trier|luxembourg|amsterdam|london|zurich|zürich|vienna|wien|paris|remote|hybrid|on[- ]site)\b/gi;
-  const ORG = /\b([A-Z][\w&.\-]*(?:\s+[A-Z][\w&.\-]*){0,3})\s+(GmbH|AG|SE|Ltd|Inc|LLC|KG)\b/g;
-  const LINK = /https?:\/\/[^\s)]+/gi;
-  let manual = false, found = {};
-  types.forEach(b => b.addEventListener('click', e => { if (e.isTrusted) { manual = true; run(); } }));
-
-  bars.innerHTML = LABELS.map(([k, l]) => `<div class="ib" data-k="${k}"><span>${l}</span><div class="tr"><div class="fl"></div></div><span>–</span></div>`).join('');
-  const uniq = a => [...new Map(a.map(x => [x.toLowerCase(), x])).values()];
-  const cap = w => w.replace(/\b\w/g, c => c.toUpperCase());
-
-  function run() {
-    const t = text.value, has = t.trim().length > 0;
-    // intent: keyword evidence -> softmax probabilities
-    const score = LABELS.map(([k]) => (t.match(LEX[k]) || []).length);
-    const z = score.map(v => Math.exp(v * 1.1)), sum = z.reduce((a, b) => a + b, 0), p = z.map(v => v / sum);
-    const best = p.indexOf(Math.max(...p)), sure = has && score[best] > 0;
-    [...bars.children].forEach((el, i) => {
-      el.classList.toggle('top', sure && i === best);
-      el.querySelector('.fl').style.width = (has ? p[i] * 100 : 0) + '%';
-      el.lastElementChild.textContent = has ? p[i].toFixed(2) : '–';
-    });
-    if (!has) { st.textContent = 'waiting for input'; st.classList.remove('live'); }
-    else if (manual) { st.textContent = 'type set by you'; st.classList.add('live'); }
-    else if (sure) {
-      st.textContent = `predicted: ${LABELS[best][1]}`; st.classList.add('live');
-      const b = types.find(x => x.dataset.t === LABELS[best][0]); if (b && b.getAttribute('aria-checked') !== 'true') b.onclick();
-    } else { st.textContent = 'not sure yet, keep typing'; st.classList.remove('live'); }
-    // entities
-    const orgs = [...t.matchAll(ORG)].map(m => m[0]); if (co.value.trim()) orgs.unshift(co.value.trim());
-    found = { ROLE: uniq((t.match(ROLE) || []).map(cap)), ORG: uniq(orgs), LOC: uniq((t.match(LOC) || []).map(cap)), LINK: uniq(t.match(LINK) || []) };
-    const html = Object.entries(found).flatMap(([k, v]) => v.map(x => `<span class="ent ${k}"><b>${k}</b>${x.replace(/[<>&"]/g, '')}</span>`)).join('');
-    if (ents.innerHTML !== html) ents.innerHTML = html || (has ? '<span class="mu" style="font-size:11.5px">no entities found yet</span>' : '');
-  }
-  window.tkExtra = () => {
-    const parts = Object.entries(found).filter(([, v]) => v.length).map(([k, v]) => `${k.toLowerCase()}: ${v.join(', ')}`);
-    return parts.length ? `Detected by the site's triage: ${parts.join(' | ')}\n` : '';
-  };
-  let tm; const later = () => { clearTimeout(tm); tm = setTimeout(run, 120); };
-  text.addEventListener('input', later); co.addEventListener('input', later);
-  run();
 })();
 
 // open source: live status of the fix PR from the GitHub API
