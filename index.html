@@ -121,6 +121,27 @@
   .pipe span { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12px; }
   .pipe em { color: var(--dim); font-style: normal; }
 
+  /* open source */
+  .oss { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); padding: 26px; }
+  .oss-repo { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font: 12px var(--mono); }
+  .oss-repo a { color: var(--accent); text-decoration: none; } .oss-repo span { color: var(--dim); }
+  .oss h3 { font: 600 20px/1.3 var(--sans); margin: 10px 0 8px; }
+  .oss p { color: var(--muted); font-size: 15px; }
+  .oss code { font: 13px var(--mono); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .oss-did { list-style: none; margin-top: 14px; display: grid; gap: 6px; font-size: 14.5px; color: var(--muted); }
+  .oss-did li::before { content: "✓ "; color: var(--pass); font-family: var(--mono); }
+  .oss-did b { color: var(--text); font-weight: 600; }
+  .oss-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 18px; font: 12.5px var(--mono); }
+  .oss-links a { color: var(--accent); text-decoration: none; } .oss-links a:hover { text-decoration: underline; }
+  .oss-st { display: flex; align-items: center; gap: 7px; color: var(--dim); }
+  .oss-st b { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+  .oss-st.merged b { background: var(--pass); } .oss-st.merged { color: var(--pass); }
+  .oss-repro { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 18px; font: 12.5px/1.8 var(--mono); align-self: start; }
+  .oss-repro .cmd { color: var(--dim); margin-bottom: 10px; } .oss-repro .cmd::before { content: "$ "; color: var(--pass); }
+  .oss-row { display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
+  .oss-why { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 10px; }
+  @media (max-width: 900px) { .oss { grid-template-columns: 1fr; } }
+
   /* how I evaluate */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--bg2); }
@@ -221,7 +242,7 @@
 
 <nav>
   <div class="wrap">
-    <div class="links"><a href="#work">Work</a><a href="#evals">Evals</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div class="links"><a href="#work">Work</a><a href="#evals">Evals</a><a href="#opensource">Open Source</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <button id="theme" type="button">Light mode</button>
   </div>
 </nav>
@@ -270,6 +291,35 @@
         <div class="p-body" id="p-body"></div>
       </aside>
     </div>
+  </div>
+</section>
+
+<section id="opensource">
+  <div class="wrap">
+    <div class="label"><span>Open source</span><span class="hint">Bugs I find in tools other teams rely on</span></div>
+    <article class="oss reveal">
+      <div class="oss-main">
+        <div class="oss-repo"><a href="https://github.com/strands-agents/evals" target="_blank" rel="noopener" data-umami-event="open-oss" data-umami-event-target="strands-evals">strands-agents/evals ↗</a><span>agent evaluation framework</span></div>
+        <h3>Wrong verdicts in deterministic tool evaluation</h3>
+        <p>The <code>ToolCalled</code> evaluator reported <em>"tool was not called"</em> for trajectories built with the library's own extractor, so agent evaluations could fail even when the agent used the right tool.</p>
+        <ul class="oss-did">
+          <li><b>Found</b> wrong pass/fail verdicts in the deterministic <code>ToolCalled</code> evaluator</li>
+          <li><b>Reproduced</b> it in a minimal script with expected vs. actual results</li>
+          <li><b>Traced</b> the root cause: the extractor returns dicts, the evaluator compared plain strings</li>
+        </ul>
+        <div class="oss-links">
+          <a href="https://github.com/strands-agents/evals/issues/767" target="_blank" rel="noopener" data-umami-event="open-oss" data-umami-event-target="issue-767">Issue #767 ↗</a>
+          <a href="https://github.com/strands-agents/evals/pull/770" target="_blank" rel="noopener" data-umami-event="open-oss" data-umami-event-target="pr-770">Fix: PR #770 ↗</a>
+          <span class="oss-st" id="oss-st"><b></b><span id="oss-st-t">issue reported · fix in review</span></span>
+        </div>
+      </div>
+      <div class="oss-repro" aria-label="Reproduction result">
+        <div class="cmd">ToolCalled("calculator").evaluate(trajectory)</div>
+        <div class="oss-row"><span class="mu">expected</span><span class="ok">score=1.0 · test_pass=True</span></div>
+        <div class="oss-row"><span class="mu">actual</span><span class="bad">score=0.0 · test_pass=False</span></div>
+        <div class="oss-why"><span class="wn">root cause</span> <span class="mu">"calculator" in [{"name": "calculator", …}] → False</span></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -680,6 +730,15 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   text.addEventListener('input', later); co.addEventListener('input', later);
   run();
 })();
+
+// open source: live status of the fix PR from the GitHub API
+fetch('https://api.github.com/repos/strands-agents/evals/pulls/770')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(p => {
+    const st = $('oss-st'), t = $('oss-st-t');
+    if (p.merged_at) { st.classList.add('merged'); t.textContent = 'issue reported · fix merged ✓'; }
+    else if (p.state === 'closed') t.textContent = 'issue reported · fix PR closed';
+  }).catch(() => {});
 
 // copy email
 $('copy').onclick = async () => {
