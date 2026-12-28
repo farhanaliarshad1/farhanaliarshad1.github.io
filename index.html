@@ -281,7 +281,7 @@
         </article>
         <article class="card reveal" data-p="harm" tabindex="0">
           <h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity <span class="yr">2025</span></h3>
-          <p>Single-task transformers vs. a multi-task BERT vs. T5 vs. LLM prompting on three German datasets, with SHAP to expose shortcut learning and a leakage-safe re-implementation.</p>
+          <p>Single-task transformers vs. a multi-task BERT vs. T5 vs. LLM prompting on three German datasets, with SHAP to expose shortcut learning. Found and fixed 4 evaluation flaws in the original experiments, including data leakage.</p>
           <div class="meta"><a data-umami-event="open-code" data-umami-event-target="german-harmful-content-detection" href="https://github.com/farhanaliarshad1/german-harmful-content-detection" target="_blank" rel="noopener">Code ↗</a><a data-umami-event="open-paper" data-umami-event-target="review_paper.pdf" href="https://github.com/farhanaliarshad1/german-harmful-content-detection/blob/main/docs/review_paper.pdf" target="_blank" rel="noopener">Paper ↗</a><span class="tag">transformers · LLMs · SHAP</span></div>
         </article>
       </div>
@@ -569,6 +569,16 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       await wait(300); if (t !== token) return;
       line('<span class="wn">!</span> <span class="mu">SHAP: the toxicity model leans on the topic word „Querdenker“, a shortcut</span>');
       line('<span class="wn">!</span> <span class="mu">fake news 91% was measured before the leakage fix, re-run pending</span>');
+      await wait(400); if (t !== token) return;
+      line('<div class="cs-h">evaluation flaws found and fixed</div>');
+      for (const [bad, fix] of [
+        ['oversampling before the split leaked duplicates into test', 'split first, balance training data only'],
+        ['test set used for checkpoint selection', 'separate validation split, test evaluated once'],
+        ['unparseable LLM answers counted as class 0', 'invalid answers counted and reported'],
+        ['aggressive cleaning removed capitals and emojis', 'light cleaning that keeps them']]) {
+        await wait(220); if (t !== token) return;
+        line(`<div style="margin-bottom:6px"><span class="bad">✗</span> <span class="mu">${bad}</span><br><span class="ok">✓</span> ${fix}</div>`);
+      }
       status('ok', 'done');
     }
   };
