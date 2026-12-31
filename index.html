@@ -284,20 +284,20 @@
     <div class="work">
       <div class="list">
         <article class="card reveal" data-p="agent" tabindex="0">
-          <div class="c-top"><span>01</span><span class="pill dev">in development</span><span class="yr">2026</span></div>
+          <div class="c-top"><span>01</span><span class="yr">2026</span></div>
           <h3>ReAct Stock Market Agent Evaluation Lab</h3>
           <p>A single demo run cannot show whether an agent picks the right tool, passes the right arguments or invents a number.</p>
           <dl class="c-dl"><dt>Built</dt><dd>A LangGraph agent with four finance tools, and a Pytest and LangSmith suite that scores every run on ten metrics.</dd><dt>Approach</dt><dd>Rule based checks for tool selection, arguments, task success and numeric correctness. A calibrated LLM judge for groundedness. A versioned golden set with adversarial cases.</dd></dl>
-          <div class="c-m"><span><b>42/42</b> golden runs</span><span><b>10</b> metrics</span><span><b>$0.0028</b> per run</span><span class="note">frozen test data · evaluation phase still running</span></div>
-          <div class="meta"><span class="priv">Code private until finished</span><button type="button" class="cs">Case study →</button><span class="tag">LangGraph · Gemini · Pytest · LangSmith</span></div>
+          <div class="c-m"><span><b>42/42</b> golden runs</span><span><b>10</b> metrics</span><span><b>$0.0028</b> per run</span><span class="note">frozen test data</span></div>
+          <div class="meta"><button type="button" class="cs">Case study →</button><span class="tag">LangGraph · Gemini · Pytest · LangSmith</span></div>
         </article>
         <article class="card reveal" data-p="rag" tabindex="0">
-          <div class="c-top"><span>02</span><span class="pill dev">rebuilding</span><span class="yr">2026</span></div>
+          <div class="c-top"><span>02</span><span class="yr">2026</span></div>
           <h3>Enterprise RAG Evaluation Platform</h3>
           <p>A RAG answer is only as good as the passages it retrieves, so retrieval needs its own measurement.</p>
-          <dl class="c-dl"><dt>Built</dt><dd>Hybrid retrieval that fuses dense search and BM25 with Reciprocal Rank Fusion. The original evaluation code was lost, so I am rebuilding that layer.</dd><dt>Approach</dt><dd>A golden query set, Recall@K and MRR per retriever, cross encoder reranking compared against fusion alone, RAGAS for answer quality.</dd></dl>
-          <div class="c-m"><span class="note">metrics shown once re-measured on the rebuilt code</span></div>
-          <div class="meta"><span class="priv">Code private</span><button type="button" class="cs">Evaluation plan →</button><span class="tag">dense retrieval · BM25 · RRF · RAGAS</span></div>
+          <dl class="c-dl"><dt>Built</dt><dd>Hybrid retrieval that fuses dense search and BM25 with Reciprocal Rank Fusion.</dd><dt>Approach</dt><dd>A golden query set, Recall@K and MRR per retriever, cross encoder reranking compared against fusion alone, RAGAS for answer quality.</dd></dl>
+          <div class="c-m"><span class="note">metrics shown once measured</span></div>
+          <div class="meta"><button type="button" class="cs">Evaluation plan →</button><span class="tag">dense retrieval · BM25 · RRF · RAGAS</span></div>
         </article>
         <article class="card reveal" data-p="argus" tabindex="0">
           <div class="c-top"><span>03</span><span class="yr">2026</span></div>
@@ -544,7 +544,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       await wait(300); if (t !== token) return;
       line('<div class="cs-h">available</div>');
       line('<span class="ok">●</span> agent-eval · 14 golden cases, 3 runs each, 10 metrics');
-      line('<span class="wn">●</span> rag-eval · rebuilding, no numbers yet');
+      line('<span class="wn">●</span> rag-eval · retrieval pipeline and evaluation plan');
       line('<span class="ok">●</span> argus · 2,240 benchmark scenarios');
       line('<span class="ok">●</span> tiny-kundenservice · 200 test sentences, Whisper WER');
       line('<span class="ok">●</span> harmful-content · 10 models on 3 German datasets');
@@ -577,8 +577,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       status('ok', 'done');
     },
     async rag(t) {
-      pname.textContent = 'enterprise-rag-eval'; status('', 'rebuilding');
-      line('eval retrieval \u00b7 rebuild in progress', 'cmd');
+      pname.textContent = 'enterprise-rag-eval'; status('', 'plan');
+      line('eval retrieval', 'cmd');
       line('<div class="p-title">Does retrieval find the passage the answer needs?</div>');
       line('<div class="cs-h">pipeline</div>');
       for (const [done, x] of [[1, 'dense retrieval'], [1, 'BM25 keyword search'], [1, 'Reciprocal Rank Fusion of both'], [0, 'cross encoder reranking']]) {
@@ -590,7 +590,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
         await wait(160); if (t !== token) return;
         line(`<span class="wn">\u25cb</span> <span class="mu">${x}</span>`);
       }
-      line('<div class="src">No numbers are shown until they are re-measured on the rebuilt code.</div>');
+      line('<div class="src">Numbers are added once measured.</div>');
     },
     async argus(t) {
       pname.textContent = 'argus-gateway'; status('run', 'running');
