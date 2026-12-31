@@ -283,24 +283,8 @@
     <div class="label"><span>Selected Projects</span><span class="hint" id="hint">Hover a project or open its case study to see real test cases</span></div>
     <div class="work">
       <div class="list">
-        <article class="card reveal" data-p="agent" tabindex="0">
-          <div class="c-top"><span>01</span><span class="yr">2026</span></div>
-          <h3>ReAct Stock Market Agent Evaluation Lab</h3>
-          <p>A single demo run cannot show whether an agent picks the right tool, passes the right arguments or invents a number.</p>
-          <dl class="c-dl"><dt>Built</dt><dd>A LangGraph agent with four finance tools, and a Pytest and LangSmith suite that scores every run on ten metrics.</dd><dt>Approach</dt><dd>Rule based checks for tool selection, arguments, task success and numeric correctness. A calibrated LLM judge for groundedness. A versioned golden set with adversarial cases.</dd></dl>
-          <div class="c-m"><span><b>42/42</b> golden runs</span><span><b>10</b> metrics</span><span><b>$0.0028</b> per run</span><span class="note">frozen test data</span></div>
-          <div class="meta"><button type="button" class="cs">Case study →</button><span class="tag">LangGraph · Gemini · Pytest · LangSmith</span></div>
-        </article>
-        <article class="card reveal" data-p="rag" tabindex="0">
-          <div class="c-top"><span>02</span><span class="yr">2026</span></div>
-          <h3>Enterprise RAG Evaluation Platform</h3>
-          <p>A RAG answer is only as good as the passages it retrieves, so retrieval needs its own measurement.</p>
-          <dl class="c-dl"><dt>Built</dt><dd>Hybrid retrieval that fuses dense search and BM25 with Reciprocal Rank Fusion.</dd><dt>Approach</dt><dd>A golden query set, Recall@K and MRR per retriever, cross encoder reranking compared against fusion alone, RAGAS for answer quality.</dd></dl>
-          <div class="c-m"><span class="note">metrics shown once measured</span></div>
-          <div class="meta"><button type="button" class="cs">Evaluation plan →</button><span class="tag">dense retrieval · BM25 · RRF · RAGAS</span></div>
-        </article>
         <article class="card reveal" data-p="argus" tabindex="0">
-          <div class="c-top"><span>03</span><span class="yr">2026</span></div>
+          <div class="c-top"><span>01</span><span class="yr">2026</span></div>
           <h3>ARGUS: Agent Authorization Gateway</h3>
           <p>An agent with tool access can be steered by injected instructions into actions the user never asked for.</p>
           <dl class="c-dl"><dt>Team</dt><dd>Six people at the AI Agent Olympics, Milan AI Week. Teammates built the intent engine, policy enforcement, explanation engine and dashboard.</dd><dt>My part</dt><dd>Backend infrastructure: Redis session persistence, an SSE event bus for the live dashboard, runtime counters and Docker Compose for the full stack.</dd></dl>
@@ -308,7 +292,7 @@
           <div class="meta"><a data-umami-event="open-code" data-umami-event-target="argus-gateway" href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">GitHub ↗</a><a data-umami-event="open-demo" data-umami-event-target="argus-gateway.vercel.app" href="https://argus-gateway.vercel.app" target="_blank" rel="noopener">Demo ↗</a><button type="button" class="cs">Case study →</button><span class="tag">FastAPI · Redis · SSE · Docker</span></div>
         </article>
         <article class="card reveal" data-p="tts" tabindex="0" id="tiny">
-          <div class="c-top"><span>04</span><span class="yr">2026</span></div>
+          <div class="c-top"><span>02</span><span class="yr">2026</span></div>
           <h3>Tiny-Kundenservice DE</h3>
           <p>Small German voices sound like audiobooks and stumble over prices, dates and order numbers.</p>
           <dl class="c-dl"><dt>Built</dt><dd>A 21.4 MB customer service voice, fine tuned in two stages from a tiny German TTS model, plus a normalizer that writes out prices, times and numbers.</dd><dt>Approach</dt><dd>Benchmarked against Piper on a laptop CPU: Whisper word error rate on 200 test sentences, latency and model size.</dd></dl>
@@ -316,7 +300,7 @@
           <div class="meta"><a data-umami-event="open-code" data-umami-event-target="tiny-kundenservice-tts" href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">GitHub ↗</a><a data-umami-event="open-demo" data-umami-event-target="tiny-kundenservice-de.vercel.app" href="https://tiny-kundenservice-de.vercel.app/" target="_blank" rel="noopener">Demo ↗</a><button type="button" class="cs">Case study →</button><span class="tag">PyTorch · ONNX · Whisper</span></div>
         </article>
         <article class="card reveal" data-p="harm" tabindex="0">
-          <div class="c-top"><span>05</span><span class="yr">2025</span></div>
+          <div class="c-top"><span>03</span><span class="yr">2025</span></div>
           <h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3>
           <p>Harmful content scores are easy to overstate when the evaluation itself leaks.</p>
           <dl class="c-dl"><dt>Built</dt><dd>A comparison of single task transformers, a multi task BERT, T5 and LLM prompting on three German datasets.</dd><dt>Approach</dt><dd>SHAP to expose shortcut learning. Found and fixed 4 evaluation flaws in the original experiments, including data leakage.</dd></dl>
@@ -543,8 +527,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       line('<span class="mu">Each project shows its headline metrics and real test cases from its evaluation: the input, the expected result, the actual result and the verdict. Failures are included.</span>');
       await wait(300); if (t !== token) return;
       line('<div class="cs-h">available</div>');
-      line('<span class="ok">●</span> agent-eval · 14 golden cases, 3 runs each, 10 metrics');
-      line('<span class="wn">●</span> rag-eval · retrieval pipeline and evaluation plan');
       line('<span class="ok">●</span> argus · 2,240 benchmark scenarios');
       line('<span class="ok">●</span> tiny-kundenservice · 200 test sentences, Whisper WER');
       line('<span class="ok">●</span> harmful-content · 10 models on 3 German datasets');
