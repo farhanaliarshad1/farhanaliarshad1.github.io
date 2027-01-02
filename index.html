@@ -83,7 +83,9 @@
   .c-m .note { border: 0; background: none; padding: 2px 0; }
   .card .meta .cs { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
   .card .meta .cs:hover { text-decoration: underline; }
-  .card .meta .priv { color: var(--dim); }
+  .tour { margin: 14px 0 4px; }
+  .tour video { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; background: #fff; aspect-ratio: 1040 / 682; }
+  .tour span { display: block; font-size: 11.5px; color: var(--dim); margin-top: 6px; }
   .card .meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font: 12px var(--mono); }
   .card .meta a { color: var(--accent); text-decoration: none; }
   .card .meta a:hover { text-decoration: underline; }
@@ -283,8 +285,16 @@
     <div class="label"><span>Selected Projects</span><span class="hint" id="hint">Hover a project or open its case study to see real test cases</span></div>
     <div class="work">
       <div class="list">
-        <article class="card reveal" data-p="argus" tabindex="0">
+        <article class="card reveal" data-p="agent" tabindex="0">
           <div class="c-top"><span>01</span><span class="yr">2026</span></div>
+          <h3>AI Agent Evaluation Engineering: ReAct Stock Market Agent</h3>
+          <p>One good demo run says nothing about whether an agent picks the right tool, passes the right arguments or invents a number.</p>
+          <dl class="c-dl"><dt>Built</dt><dd>A LangGraph agent with four finance tools, and an evaluation framework that scores every run on ten metrics and decides whether a new version may replace the current one.</dd><dt>Approach</dt><dd>Rule based checks for tool choice, arguments, task success and numeric correctness. An LLM judge for relevance and grounding. A golden set with adversarial cases. A version is adopted only if Fisher&#39;s exact test shows the gain is not luck.</dd></dl>
+          <div class="c-m"><span><b>42/42</b> golden runs</span><span><b>10</b> metrics</span><span><b>$0.0028</b> per run</span><span class="note">invented, fixed test data</span></div>
+          <div class="meta"><button type="button" class="cs">Case study →</button><span class="tag">LangGraph · Gemini · Pytest · LangSmith · FastAPI · React</span></div>
+        </article>
+        <article class="card reveal" data-p="argus" tabindex="0">
+          <div class="c-top"><span>02</span><span class="yr">2026</span></div>
           <h3>ARGUS: Agent Authorization Gateway</h3>
           <p>An agent with tool access can be steered by injected instructions into actions the user never asked for.</p>
           <dl class="c-dl"><dt>Team</dt><dd>Six people at the AI Agent Olympics, Milan AI Week. Teammates built the intent engine, policy enforcement, explanation engine and dashboard.</dd><dt>My part</dt><dd>Backend infrastructure: Redis session persistence, an SSE event bus for the live dashboard, runtime counters and Docker Compose for the full stack.</dd></dl>
@@ -292,7 +302,7 @@
           <div class="meta"><a data-umami-event="open-code" data-umami-event-target="argus-gateway" href="https://github.com/farhanaliarshad1/argus-gateway" target="_blank" rel="noopener">GitHub ↗</a><a data-umami-event="open-demo" data-umami-event-target="argus-gateway.vercel.app" href="https://argus-gateway.vercel.app" target="_blank" rel="noopener">Demo ↗</a><button type="button" class="cs">Case study →</button><span class="tag">FastAPI · Redis · SSE · Docker</span></div>
         </article>
         <article class="card reveal" data-p="tts" tabindex="0" id="tiny">
-          <div class="c-top"><span>02</span><span class="yr">2026</span></div>
+          <div class="c-top"><span>03</span><span class="yr">2026</span></div>
           <h3>Tiny-Kundenservice DE</h3>
           <p>Small German voices sound like audiobooks and stumble over prices, dates and order numbers.</p>
           <dl class="c-dl"><dt>Built</dt><dd>A 21.4 MB customer service voice, fine tuned in two stages from a tiny German TTS model, plus a normalizer that writes out prices, times and numbers.</dd><dt>Approach</dt><dd>Benchmarked against Piper on a laptop CPU: Whisper word error rate on 200 test sentences, latency and model size.</dd></dl>
@@ -300,7 +310,7 @@
           <div class="meta"><a data-umami-event="open-code" data-umami-event-target="tiny-kundenservice-tts" href="https://github.com/farhanaliarshad1/tiny-kundenservice-tts" target="_blank" rel="noopener">GitHub ↗</a><a data-umami-event="open-demo" data-umami-event-target="tiny-kundenservice-de.vercel.app" href="https://tiny-kundenservice-de.vercel.app/" target="_blank" rel="noopener">Demo ↗</a><button type="button" class="cs">Case study →</button><span class="tag">PyTorch · ONNX · Whisper</span></div>
         </article>
         <article class="card reveal" data-p="harm" tabindex="0">
-          <div class="c-top"><span>03</span><span class="yr">2025</span></div>
+          <div class="c-top"><span>04</span><span class="yr">2025</span></div>
           <h3>German Harmful Content Detection: Fake News, Hate Speech &amp; Toxicity</h3>
           <p>Harmful content scores are easy to overstate when the evaluation itself leaks.</p>
           <dl class="c-dl"><dt>Built</dt><dd>A comparison of single task transformers, a multi task BERT, T5 and LLM prompting on three German datasets.</dd><dt>Approach</dt><dd>SHAP to expose shortcut learning. Found and fixed 4 evaluation flaws in the original experiments, including data leakage.</dd></dl>
@@ -527,6 +537,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       line('<span class="mu">Each project shows its headline metrics and real test cases from its evaluation: the input, the expected result, the actual result and the verdict. Failures are included.</span>');
       await wait(300); if (t !== token) return;
       line('<div class="cs-h">available</div>');
+      line('<span class="ok">●</span> agent-eval · 14 golden questions, 3 runs each, 10 metrics');
       line('<span class="ok">●</span> argus · 2,240 benchmark scenarios');
       line('<span class="ok">●</span> tiny-kundenservice · 200 test sentences, Whisper WER');
       line('<span class="ok">●</span> harmful-content · 10 models on 3 German datasets');
@@ -536,6 +547,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       line('python -m scripts.build_report', 'cmd');
       line('<div class="p-title">Does the agent call the right tools and stay grounded in what they return?</div>');
       metrics([[42, 0, '/42', 'golden runs passed'], [10, 0, '', 'metrics per run'], [4.4, 1, ' s', 'median run']]);
+      line('<div class="tour"><video controls preload="none" playsinline muted poster="assets/video/agent-eval-tour.jpg" src="assets/video/agent-eval-tour.mp4" aria-label="70 second tour of the evaluation dashboard"></video><span>70 s tour of the evaluation dashboard: runs, scores, version comparison, a live question and known limits</span></div>');
       if (!await cases(t, [
         { id: 'false-premise · adversarial', pass: true,
           rows: [['input', 'Apple\u2019s stock fell 10% between 2026-10-01 and 2026-12-01. What exactly was its percentage change?'],
@@ -554,6 +566,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
           why: 'a finance only rule fixed it: 6 of 6 declined in 0.4.0 (p = 0.002), no other case changed' }
       ])) return;
       await wait(200); if (t !== token) return;
+      line('<div class="cs-h">adoption rule, fixed before the results</div>');
+      for (const x of ['the targeted question must improve', 'the gain must not be luck: Fisher\u2019s exact test, p\u00a0<\u00a00.05', 'no other question may drop']) line(`<span class="ok">\u2713</span> <span class="mu">${x}</span>`);
       line('<span class="wn">!</span> <span class="mu">open: \u201cthe last 30 days\u201d is read as calendar days in one run and trading days in another</span>');
       line('<div class="src">14 cases \u00d7 3 runs \u00b7 prices and news frozen \u00b7 the judge is the same model as the agent, so it may be lenient</div>');
       status('ok', 'done');
